@@ -13,9 +13,9 @@ _The source code of this guide is [available on Github](https://github.com/just-
 
 To create a new project you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due it's native support of [Kotlin language](https://kotlinlang.org/).
 
-![File -> New -> Project -> Gradle](https://i.imgur.com/VAjRi11.png)
+![File > New > Project > Gradle](https://i.imgur.com/VAjRi11.png)
 
-Create a new project using **File -> New -> Project -> Gradle** from the menu. Then uncheck **Java** and check **Kotlin DSL build script** and **Kotlin/JVM**. Click **Next** then, name your project somehow and click **Finish**.
+Create a new project using **File > New > Project > Gradle** from the menu. Then uncheck **Java** and check **Kotlin DSL build script** and **Kotlin/JVM**. Click **Next** then, name your project somehow and click **Finish**.
 
 That is all! Your new project is ready. Now you have to add JAICF dependencies in your _build.gradle.kts_ file.
 
