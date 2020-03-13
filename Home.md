@@ -4,7 +4,7 @@ Here you can find all you need to start using JAICF to create conversational voi
 
 ## Where to start
 
-Quick Start is a good starting point if you're not familiar with JAICF yet and would like to jump into the framework as quick as possible.
+[Quick Start](Quick-Start) is a good starting point if you're not familiar with JAICF yet and would like to jump into the framework as quick as possible.
 
 You can also find it helpful to go through a collection of example projects if you'd like to see how JAICF can be used in practice.
 
