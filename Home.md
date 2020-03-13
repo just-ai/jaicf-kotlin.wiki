@@ -1,4 +1,6 @@
-Welcome to the JAICF Wiki! 😀
+![](https://i.imgur.com/ONpTipu.png)
+
+# Welcome to the JAICF Wiki! 😀
 
 Here you can find all you need to start using JAICF to create conversational voice assistants and chat bots in Kotlin.
 
