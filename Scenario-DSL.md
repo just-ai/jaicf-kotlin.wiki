@@ -54,20 +54,7 @@ Activators try to handle user's request and find a corresponding state of scenar
 
 Here you can see that _launch_ state will be activated once the user says something that can be recognised by Alexa or Dialogflow as Alexa's LAUNCH event or Dialogflow's WELCOME intent.
 
-You can also use `globalActivators` function to define activators that can activate an inner state from anywhere.
-
-```kotlin
-state("root") {
-    ...
-    state("inner") {
-        globalActivators {
-            intent("Some global intent name")
-        }
-    }
-}
-```
-
-> Learn more about activators here.
+> Learn more about activators [here](activators).
 
 # Action
 
