@@ -28,43 +28,12 @@ This is useful if your scenario actually depends from other scenarios - known as
 
 All scenario building logic should be placed into _init_ block of your scenario class.
 
-## States
+# States
 
 Each scenario contains at least one **state**.
 State describes a particular state of the dialogue with JAICF agent.
 
-### State path
-
-Each state has a path in a hierarchy of states in the JAICF agent.
-You can think about state's path as about path of the file in the file system of your OS.
-Each state has only a single parent but can contain multiple inner states (or zero inner states).
-
-> This enables you to build context-aware scenarios once inner state cannot be activated before it's parent state.
-
-```kotlin
-        state("launch") {
-            activators {
-                ...
-            }
-
-            action {
-                ...
-            }
-
-            state("yes") {
-                ...
-            }
-
-            state("no") {
-                ...
-            }
-        }
-```
-
-Here is a root state _launch_ and two inner states - _yes_ and _no_.
-The actual path of the launch state is _/launch_. And accordingly inner states have _/launch/yes_ and _/launch/no_. Thus yes and no states are hidden from the user until they says something that relates to the launch state.
-
-> You can also use slashes in the state names to define actual hierarchy of states.
+> Learn more about states [here](state)
 
 # Activators
 
