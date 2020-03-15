@@ -10,7 +10,7 @@ This chapter describes main concepts and parts of JAICF to help you understand h
 
 The main idea of JAICF is to combine multiple platform libraries, NLU engines, persistence layers and servers in the single framework that manages a dialogue state transparently for the developer.
 
-> This means that **JAICF is not a NLU engine or voice assistant itself**. JAICF provides a comprehensive open source architecture mixing all these components into conversational agents framework.
+> This means that **JAICF is not a NLU engine or voice assistant itself**. JAICF provides a comprehensive open source architecture mixing all these components into conversational agents framework enabling the developer to create a context-aware dialogue and connect it to multiple platforms like Amazon Alexa, Facebook Messenger and etc.
 
 # Scenario DSL
 
