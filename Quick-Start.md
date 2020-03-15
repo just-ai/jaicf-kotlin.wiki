@@ -1,52 +1,55 @@
-To create a conversational application using JAICF you have to make these simple steps:
-
-1. Have a Kotlin or Java project created
-2. Include JAICF dependencies
-3. Create scenario(s) of the dialogue
-4. Connect it to the desired NLU engine and channels
-
-In this quick start guide you will follow through all these steps to learn how to create a new conversational project using JAICF.
-
-_The source code of this guide is [available on Github](https://github.com/just-ai/jaicf-template)_
+In this quick start guide you will create a JAICF project from an existing template and then we'll go briefly through it's sources.
 
 ## 1. Create a new project
 
 To create a new project you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due it's native support of [Kotlin language](https://kotlinlang.org/).
 
-![File > New > Project > Gradle](https://i.imgur.com/VAjRi11.png)
+![Template project](https://i.imgur.com/NWOoEY2.png)
 
-Create a new project using **File > New > Project > Gradle** from the menu. Then uncheck **Java** and check **Kotlin DSL build script** and **Kotlin/JVM**. Click **Next** then, name your project somehow and click **Finish**.
+Create a new project using **File > New > Project from version Control** from the menu.
+Paste this template's URL [https://github.com/just-ai/jaicf-template](https://github.com/just-ai/jaicf-template) and click **Clone**.
 
-That is all! Your new project is ready. Now you have to add JAICF dependencies in your _build.gradle.kts_ file.
+That is all! This simple project implements a voice application for Google Actions platform.
+On the next steps we have to create a Dialogflow agent and connect it with our dialogue scenario.
 
-## 2. Include JAICF dependencies
+## 2. Run the project
 
-JAICF is a multi-modular framework. The only required module is _core_, all others are optional and add features to your project like NLU engine connectivity, channels support and others.
+To run our project you have only to click on green play button in _Server.kt_ file.
 
-Add a **jCenter** repository to your _build.gradle.kts_ file and the latest version of JAICF Core:
+![Start the project](https://i.imgur.com/HDFdy6t.gif)
 
-```kotlin
-repositories {
-    mavenCentral()
-    jcenter()
-}
-dependencies {
-    implementation(kotlin("stdlib-jdk8"))
-    implementation("com.justai.jaicf:core:0.1.0")
-}
-```
+This will start a local server on port 8080. We have now to make it public for the entire Internet.
 
-_Please check for the latest version of JAICF on the [main page of Github repository](https://github.com/just-ai/jaicf-kotlin)._
+The easiest way to do this is to install [ngrok](https://ngrok.com) and start `ngrok http 8080` in the terminal.
+This generates a temporal public URL that can be used to configure a Fulfilment URL in the Dialogflow console.
+Just copy it and go to the final steps.
 
-In this guide we also use Google Actions to handle requests from Google Assistant. That is why you need to add one more dependency here:
+## 3. Create a Dialogflow agent
 
-```kotlin
-implementation("com.justai.jaicf:google-actions:0.1.0")
-```
+Go to [dialogflow.com](https://dialogflow.com), sign in and create a new agent.
+Here you have to open Fulfilment settings, enable fulfilment feature and paste your URL. Click **Save** then.
 
-## 3. Create dialogue scenario
+![](https://i.imgur.com/TiPQVlm.png)
 
-Each JAICF driven project contains a set of dialogue scenarios that implement a conversational logic of your voice assistant or chat bot. Scenarios are simple Kotlin objects or classes and utilises a JAICF DSL to describe a dialogue in a declarative manner. Here is a very simple example:
+Then go to two existing intents and enable fulfilment for each in the bottom of page. Click **Save** for each intent.
+
+## 4. Test it!
+
+Great! You have created a new JAICF project and connected it with Dialogflow agent.
+Now it is time to test how it works.
+
+Just click on **Google Assistant** link on right side bar and then click on **Talk to my test app** button.
+This launches a conversation between Google Assistant and your JAICF project.
+
+_Template project doesn't implement much interesting dialogue scenario thus it ends the session on every user's phrase that doesn't math to greeting intent._
+
+# A bit explanations
+
+Now we are going to go through the project's source briefly to understand in general how it works.
+
+## Scenario
+
+Let's look on the `MainScenario` source file.
 
 ```kotlin
 object MainScenario: Scenario() {
@@ -79,7 +82,6 @@ object MainScenario: Scenario() {
 }
 ```
 
-### A bit explanations here
 JAICF scenario contains a set of dialogue _states_ that can be nested in each other.
 Thus a context-aware dialogue with a hierarchy of states could be described via JAICF DSL.
 Every state could be _activated_ by different activators like Intent that is recognised by NLU engine from the user's raw query.
@@ -106,7 +108,7 @@ When the user says something that is not handled by other states (catchAll), you
 
 Here you can see how it is easy to create conversational scenarios that can work simultaneously via different channels, but has logic forks for some of them.
 
-## 4. Start a scenario
+## Bot configuration
 
 Obviously every scenario has to be ran to handle users' requests.
 To do that you have to instantiate a new `BotEngine` that holds your scenario and connects to the desired NLU engine.
@@ -121,7 +123,9 @@ val templateBot = BotEngine(
 )
 ```
 
-Here we create a `templateBot` configuration that holds our `MainScenario` and configures desired activators - `ActionsDialogflowActivator` and `CatchAllActivator`.
+Here is a `templateBot` configuration that holds the `MainScenario` and configures desired activators - `ActionsDialogflowActivator` and `CatchAllActivator`.
+
+## HTTP Server
 
 To run this bot we have to start an HTTP server once Google Actions requires us to provide a webhook endpoint.
 JAICF already provides a ready to use Ktor extension that helps to use Ktor HTTP server with ease.
@@ -140,31 +144,15 @@ fun main() {
 
 Here we start Netty HTTP server on port 8080 and provide routing that proxies all requests to our bot.
 
-_Append one more dependency to your buidl.gradle.kts to be able to use Ktor Netty server:_
-
-```kotlin
-implementation("io.ktor:ktor-server-netty:1.3.1")
-```
-
-### Make it public
-
-All we have to do now is to make this URL public for entire Internet.
-The easiest way to do this is to install [ngrok](https://ngrok.com) and start `ngrok http 8080` in the terminal.
-This generates a temporal public URL that can be used to configure a Fulfilment URL in the Dialogflow console.
-
-![](https://i.imgur.com/TiPQVlm.png)
-
-Then you can start to to test your Google Assistant's action. Just enable fulfilment for every intent you wish to be handled by your scenario.
-
-## Where to go next
+# Where to go next
 
 In this quick start guide you've learned how to create a new JAICF project and simple dialogue scenario, as well as how to start a webhook server for Google Actions channel and start to test your dialogue via Dialogflow console.
 
 Of course JAICF enables you to create much more powerful and flexible things like 
 
-* multi-channel support
-* jumping through states
+* cross-platform support
+* managing a dialogue state
 * automatic testing 
-* and other things
+* and much more
 
 To dive into the JAICF, we recommend to go next through the Introduction section and check for some examples on the Github repository.
