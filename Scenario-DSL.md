@@ -32,6 +32,7 @@ All scenario building logic should be placed into _init_ block of your scenario 
 
 Each scenario contains at least one **state**.
 State describes a particular state of the dialogue with JAICF agent.
+This enables you to build context-aware scenarios once inner state cannot be activated before it's parent state is activated.
 
 > Learn more about states [here](state)
 
