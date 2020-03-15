@@ -47,9 +47,9 @@ object MainScenario: Scenario() {
 }
 ```
 
-> You can learn more about JAICF DSL here.
-
 Each JAICF conversational agent (chatbot or voice assistant skill) contains at least one scenario that implements a dialogue logic in terms of _states_, _activators_, _action_, _reactions_ and other components.
+
+> Learn more about JAICF DSL here.
 
 # JAICF components
 
