@@ -80,5 +80,17 @@ As a rule `reactions` object is used to build a response and change the state of
             }
 ```
 
-> Learn more about reactions here.
+> Learn more about action block [here](action).
 
+# How it works
+
+In general every JAICF agent contains one or more scenarios built using JAICF DSL.
+Every user's request initially goes from some channel like Amazon Alexa, Google Actions or others.
+JAICF manages a current state of dialogue and tries to find the next state to activate using activators configured for each state that is available for activation in this moment.
+
+Every activator is checked in the order it is declared in agent's configuration.
+Once an activator can handle a request, it creates an [ActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/ActivatorContext.kt) instance.
+JAICF selects the next state to activate and invokes it's action block with [ActionContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/ActionContext.kt) containing all data regarding a request, activator and reactions.
+
+Action block can use reactions to build a response and change the dialogue's state (jump to another dialogue state for example).
+Once the execution is finished, JAICF returns a resulting response to the user.
