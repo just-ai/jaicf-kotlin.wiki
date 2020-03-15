@@ -3,9 +3,9 @@ This chapter describes in details how to use this DSL to build context-aware sce
 
 # DSL usage example
 
-Here is an [example of JAICF scenario](https://github.com/just-ai/jaicf-kotlin/blob/master/examples/game-clock/src/main/kotlin/com/justai/jaicf/examples/gameclock/scenario/MainScenario.kt) that can be used during this guide to learn how main scenario's components work.
+Here is an [example of JAICF scenario](https://github.com/just-ai/jaicf-kotlin/blob/master/examples/game-clock/src/main/kotlin/com/justai/jaicf/examples/gameclock/scenario/MainScenario.kt) that can be used during this guide to learn how dialogue scenario's components work.
 
-## Scenario declaration
+# Scenario declaration
 
 Each scenario is a usual Kotlin [object](https://kotlinlang.org/docs/reference/object-declarations.html) or [class](https://kotlinlang.org/docs/reference/classes.html) that can have any constructor you wish.
 Scenario class or object must be inherited from JAICF **Scenario** class.
@@ -19,12 +19,12 @@ object MainScenario : Scenario(
 }
 ```
 
-### Scenario dependencies
+## Scenario dependencies
 
 Each scenario may declare a list of dependent scenarios that will be appended to the current scenario model by JAICF automatically. This list should be passed to the **Scenario** constructor as showed above.
 This is useful if your scenario actually depends from other scenarios - known as _sub-scenarios_ - that could be invoked from the current one.
 
-### init
+## init
 
 All scenario building logic should be placed into _init_ block of your scenario class.
 
