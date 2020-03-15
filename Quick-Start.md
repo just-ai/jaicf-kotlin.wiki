@@ -155,4 +155,4 @@ Of course JAICF enables you to create much more powerful and flexible things lik
 * automatic testing 
 * and much more
 
-To dive into the JAICF, we recommend to go next through the Introduction section and check for some examples on the Github repository.
+To dive into the JAICF, we recommend to go next through the [Introduction section](Introduction) and check for [some examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples) on the Github repository.
