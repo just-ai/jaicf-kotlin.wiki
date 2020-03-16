@@ -8,3 +8,4 @@
 * [reactions](reactions)
 * [context](context)
 * [request](request)
+* [activator](activator)
