@@ -44,12 +44,12 @@ This means that state's **action** block will be invoked by JAICF once the state
 Activators try to handle user's request and find a corresponding state of scenario.
 
 ```kotlin
-        state("launch") {
-            activators {
-                event(AlexaEvent.LAUNCH)
-                intent(DialogflowIntent.WELCOME)
-            }
-        }     
+state("launch") {
+    activators {
+        event(AlexaEvent.LAUNCH)
+        intent(DialogflowIntent.WELCOME)
+    }
+}     
 ```
 
 Here you can see that _launch_ state will be activated once the user says something that can be recognised by Alexa or Dialogflow as Alexa's LAUNCH event or Dialogflow's WELCOME intent.
@@ -66,18 +66,18 @@ These objects can be used in the action block to manage the dialogue and build a
 As a rule [reactions](reactions) object is used to build a response and change the state of the dialogue.
 
 ```kotlin
-            action {
-                reactions.run {
-                    say("Okay $break200ms See you latter then! Bye bye!")
+action {
+    reactions.run {
+        say("Okay $break200ms See you latter then! Bye bye!")
 
-                    actions?.endConversation()
-                    alexa?.run {
-                        stopAudioPlayer()
-                        endSession()
-                    }
+        actions?.endConversation()
+        alexa?.run {
+            stopAudioPlayer()
+            endSession()
+        }
 
-                }
-            }
+    }
+}
 ```
 
 > Learn more about action block [here](action).
