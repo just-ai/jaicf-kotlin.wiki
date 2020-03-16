@@ -59,3 +59,66 @@ In the example above there is a _null-safe_ invocation of `reactions.actions?` t
 
 Also it is important to know that you can extend any channel-related `Reactions` if it doesn't contain methods you need. Because each `Reactions` holds a native response builder - thus you can use it directly.
 
+# Dialogue state managing
+
+`Reactions` also can be used to jump through the states in dialogue scenario.
+
+```kotlin
+        state("setup") {
+            action {
+                val game = GameController(context)
+                if (game.gamers == null) {
+                    reactions.say("Okay! Let's start a new game!")
+                    reactions.go("/setup/gamers", "next")
+                } else {
+                    reactions.go("next")
+                }
+            }
+
+            state("next") {
+                action {
+                    val game = GameController(context)
+                    game.gamers = game.gamers ?: context.result as Int
+
+                    reactions.run {
+                        say("${game.gamers} gamers! Cool! Now you have to choose a color for each of you!")
+                        go("/setup/colors", "../complete")
+                    }
+                }
+            }
+
+            state("complete") {
+                action {
+                    reactions.goBack()
+                }
+            }
+        }
+```
+
+Here you can see how `reactions` can be used to programmatically change the current state of the dialogue.
+Below you will find corresponding methods description.
+
+## go
+
+`go` is one of the most used state managing method.
+It accepts the path (absolute or relative) to the next state to activate.
+JAICF activates this state immediately meaning that it invokes state's action block and changes the current state to this one.
+
+Also this method accepts an optional **callback state**.
+This state will be activated by JAICF once some inner dialogue action invokes `goBack` or `changeStateBack` method.
+It is a way to receive some result from the invocable state. It described in details below.
+
+## changeState
+
+`changeState` method is similar to `go` but JAICF doesn't invoke action block of the state in this case.
+
+## goBack
+
+`goBack` method accepts an optional arbitrary value and activates a state that has been previously provided as a callback via `go` or `changeState`.
+The passed value can be obtained in the callback state via `context.result`:
+
+In the example above you can see how it is used in "next" state that is passed previously as a callback state via `reactions.go("/setup/gamers", "next")`.
+
+## changeStateBack
+
+`changeStateBack` method is similar to `goBack` but JAICF doesn't invoke action block of the callback state in this case.
