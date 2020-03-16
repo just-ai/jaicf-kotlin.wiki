@@ -50,3 +50,5 @@ state("name") {
     }
 }
 ```
+
+This variable is scoped to session as well and can be cleared by JAICF in case of new session starting.
