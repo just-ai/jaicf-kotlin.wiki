@@ -20,4 +20,4 @@ As a rule `reactions` object is used to build a response and change the state of
             }
 ```
 
-> Learn more about reactions here.
+> Learn more about reactions [here](reactions).
