@@ -3,16 +3,16 @@ Each scenario's state can be _activated_ by any of configured activator - a rule
 # How it works
 
 ```kotlin
-        state("launch") {
-            activators {
-                event(AlexaEvent.LAUNCH)
-                intent(DialogflowIntent.WELCOME)
-            }
+state("launch") {
+    activators {
+        event(AlexaEvent.LAUNCH)
+        intent(DialogflowIntent.WELCOME)
+    }
 
-            action {
-                ...
-            }
-        }
+    action {
+        ...
+    }
+}
 ```
 
 Here is a top-level state "/launch" that can be activated by Alexa's LAUNCH event or Dialogflow's WELCOME intent.
