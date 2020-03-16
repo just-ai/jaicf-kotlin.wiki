@@ -1,5 +1,6 @@
 [Reactions](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/reactions/Reactions.kt) is a main interface for building the response that should be sent back to the user.
 It also contains functions for dialogue state managing.
+That is why this abstraction has been named `Reactions` - it provides a ways to **react** somehow on the request from the user.
 
 # How to use
 
@@ -48,8 +49,13 @@ _Please note that not every channel supports this type of reply._
 
 _Please note that not every channel supports this type of reply._
 
-## Channel-related reactions
+# Channel-related reactions
 
 You can also notice how channel-related reactions can be used.
 
 In the example above there is a _null-safe_ invocation of `reactions.actions?` that works only in case the request was received by _Google Actions_ channel. In this case a channel-related reactions become available - like Actions-related `endConversation` function that finishes the Actions execution on a Google Assistant's side.
+
+> To learn what channel-related functions are available, please look into a corresponding channel's [Reactions](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/reactions/Reactions.kt) implementation. For example there are [ActionsReactions](https://github.com/just-ai/jaicf-kotlin/blob/master/channels/google-actions/src/main/kotlin/com/justai/jaicf/channel/googleactions/ActionsReactions.kt) for Google Actions, [AlexaReactions](https://github.com/just-ai/jaicf-kotlin/blob/master/channels/alexa/src/main/kotlin/com/justai/jaicf/channel/alexa/AlexaReactions.kt) for Alexa and etc.
+
+Also it is important to know that you can extend any channel-related `Reactions` if it doesn't contain methods you need. Because each `Reactions` holds a native response builder - thus you can use it directly.
+
