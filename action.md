@@ -21,3 +21,9 @@ As a rule `reactions` object is used to build a response and change the state of
 ```
 
 > Learn more about reactions [here](reactions).
+
+> Learn more about request [here](request).
+
+> Learn more about context [here](context).
+
+> Learn more about activator [here](activator).
