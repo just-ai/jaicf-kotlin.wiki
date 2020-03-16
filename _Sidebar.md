@@ -1,4 +1,4 @@
-### [Home](wiki)
+### [Home]()
 ### [Quick Start](Quick-Start)
 ### [Introduction](Introduction)
 ### [Scenario DSL](Scenario-DSL)
