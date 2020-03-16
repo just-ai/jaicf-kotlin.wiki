@@ -63,7 +63,7 @@ Each action block is executed in the context of [ActionContext](https://github.c
 It contains _request-related_ instances of [BotContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/BotContext.kt), [ActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/ActivatorContext.kt), [BotRequest](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/api/BotRequest.kt) and [Reactions](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/reactions/Reactions.kt).
 These objects can be used in the action block to manage the dialogue and build a response.
 
-As a rule `[reactions](reactions)` object is used to build a response and change the state of the dialogue.
+As a rule [reactions](reactions) object is used to build a response and change the state of the dialogue.
 
 ```kotlin
             action {
