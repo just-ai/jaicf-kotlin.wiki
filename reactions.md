@@ -98,7 +98,7 @@ Also it is important to know that you can extend any channel-related `Reactions`
 Here you can see how `reactions` can be used to programmatically change the current state of the dialogue.
 Below you will find corresponding methods description.
 
-## go
+### go
 
 `go` is one of the most used state managing method.
 It accepts the path (absolute or relative) to the next state to activate.
@@ -108,17 +108,17 @@ Also this method accepts an optional **callback state**.
 This state will be activated by JAICF once some inner dialogue action invokes `goBack` or `changeStateBack` method.
 It is a way to receive some result from the invocable state. It described in details below.
 
-## changeState
+### changeState
 
 `changeState` method is similar to `go` but JAICF doesn't invoke action block of the state in this case.
 
-## goBack
+### goBack
 
 `goBack` method accepts an optional arbitrary value and activates a state that has been previously provided as a callback via `go` or `changeState`.
 The passed value can be obtained in the callback state via `context.result`:
 
 In the example above you can see how it is used in "next" state that is passed previously as a callback state via `reactions.go("/setup/gamers", "next")`.
 
-## changeStateBack
+### changeStateBack
 
 `changeStateBack` method is similar to `goBack` but JAICF doesn't invoke action block of the callback state in this case.
