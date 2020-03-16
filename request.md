@@ -1,7 +1,25 @@
 [BotRequest](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/api/BotRequest.kt) contains a channel-related request data and available through `request` variable in the action block of the dialogue state.
 
 In general this object contains at least type of the request, user's identifier and an input.
-Each channel defines it's own implementation of [BotRequest](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/api/BotRequest.kt) with additional channel-related request fields.
+Each channel defines it's own implementation of [BotRequest](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/api/BotRequest.kt) with additional channel-related request fields. It can be accessed via null-safe invocation of channel extension. For example:
+
+```kotlin
+state("main") {
+
+    action {
+        var name = context.client["name"]
+
+        if (name == null) {
+            request.telegram?.run {
+                name = message.chat.firstName ?: message.chat.username
+            }
+            request.facebook?.run {
+                name = reactions.facebook?.queryUserProfile()?.firstName()
+            }
+        }
+    }
+}
+```
 
 ## Request type
 
