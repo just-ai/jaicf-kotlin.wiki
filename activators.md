@@ -1,10 +1,12 @@
-Each scenario's state can be _activated_ by any of configured activator - a rule that tries to handle the user's request and find an appropriate state. Activators function is a builder function of scenario builder that adds activators to the state.
+Each scenario's state can be _activated_ by any of configured activator - a rule that tries to handle the user's request and find an appropriate state to activate.
+Activators function is a builder function of scenario that can be used to define which activators could activate the state.
 
 # How it works
 
 ```kotlin
 state("launch") {
     activators {
+        regex("/start")
         event(AlexaEvent.LAUNCH)
         intent(DialogflowIntent.WELCOME)
     }
@@ -15,14 +17,9 @@ state("launch") {
 }
 ```
 
-Here is a top-level state "/launch" that can be activated by Alexa's LAUNCH event or Dialogflow's WELCOME intent.
+Here is a top-level state "launch" that can be activated by Alexa's LAUNCH event, Dialogflow's WELCOME intent or regular expression that matches any input with "/start" character sequence.
 
-As you can see, activators are linked with NLU engines that handle users' requests and recognise intent's name and extract named entities from the raw text of the request.
-
-But JAICF supports not only intents and events.
-You can also use regex and catchAll activators.
-
-> Learn more about different activators here.
+> Learn more about different activators [here](Natural-Language-Understanding).
 
 # globalActivators
 
