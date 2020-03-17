@@ -19,7 +19,7 @@ Instead of this JAICF uses a third-party libraries and services that implement t
 _Thus you're free to pick an appropriate NLU implementation that satisfies your requirements (as language support, pricing and etc.) and use it in your JAICF-based project._
 
 The most important here is that **JAICF uses not only intents**.
-As you will see below, there is also possible to use **events** and **regular expressions**.
+As you will see below, there is also possible to use [events](Event-Activator) and [regular expressions](Regex-Activator).
 
 # Activators
 
@@ -62,10 +62,10 @@ It is up to you how to design a dialogue using intents, events and regex as a st
 As you can see, activators in terms of JAICF are responsible for recognising the user's input and activating a corresponding states of the dialogue.
 JAICF provides the next types of activators:
 
-* Intent activators: Caila, Rasa, Alexa, Dialogflow, Actions Dialogflow Fulfillment
-* Event activator
-* Regex activator
-* CatchAll activator
+* Intent activators: [Caila](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/caila), [Rasa](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/rasa), [Alexa](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/alexa), [Dialogflow](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/dialogflow), [Actions Dialogflow Fulfillment](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/google-actions)
+* [Event activator](Event-Activator)
+* [Regex activator](Regex-Activator)
+* [CatchAll activator](CatchAll-Activator)
 
 Please learn more about each of them to understand how it works.
 
@@ -109,4 +109,4 @@ It is important to notice that the order of activators in the `activators` array
 Meaning that JAICF will check each activator one by one starting from the first one if it can handle the user's request.
 In the case if activator handles the request and returns a corresponding dialogue's state, JAICF stops the traversing of the activators array and activates returned state.
 
-_For example, `CatchAllActivator` is usually placed the last because it can handle any query request but should be used only in case when no one activator before handled it._
+_For example, [CatchAllActivator](CatchAll-Activator) is usually placed the last because it can handle any query request but should be used only in case when no one activator before handled it._
