@@ -47,6 +47,27 @@ _Template project doesn't implement much interesting dialogue scenario thus it e
 
 Now we are going to go through the project's source briefly to understand in general how it works.
 
+## Dependencies
+
+Let's look on the `build.gradle.kts` file. Here a JAICF libraries from `jcenter` repository are defined in the `dependencies` section:
+
+```kotlin
+repositories {
+    mavenCentral()
+    jcenter()
+}
+
+dependencies {
+    implementation(kotlin("stdlib-jdk8"))
+
+    implementation("com.justai.jaicf:core:$jaicf")
+    implementation("com.justai.jaicf:google-actions:$jaicf")
+    implementation("com.justai.jaicf:mongo:$jaicf")
+
+    implementation("io.ktor:ktor-server-netty:$ktor")
+}
+```
+
 ## Scenario
 
 Let's look on the `MainScenario` source file.
@@ -108,6 +129,8 @@ When the user says something that is not handled by other states (catchAll), you
 
 Here you can see how it is easy to create conversational scenarios that can work simultaneously via different channels, but has logic forks for some of them.
 
+> Learn more about channels [here](Channels).
+
 ## Bot configuration
 
 Obviously every scenario has to be ran to handle users' requests.
@@ -124,6 +147,8 @@ val templateBot = BotEngine(
 ```
 
 Here is a `templateBot` configuration that holds the `MainScenario` and configures desired activators - `ActionsDialogflowActivator` and `CatchAllActivator`.
+
+> Learn more about different activators [here](Natural-Language-Understanding).
 
 ## HTTP Server
 
@@ -155,4 +180,4 @@ Of course JAICF enables you to create much more powerful and flexible things lik
 * automatic testing 
 * and much more
 
-To dive into the JAICF, we recommend to go next through the [Introduction section](Introduction) and check for [some examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples) on the Github repository.
+To dive into the JAICF, we recommend to go next through the [Introduction section](Introduction) and check for [some JAICF project examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples).
