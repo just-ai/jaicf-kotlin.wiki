@@ -63,7 +63,7 @@ In fact _every activator tries to handle a user's request_ to your JAICF agent a
 
 _Dialogflow, Rasa and JAICP Caila - are examples of activators in JAICF._
 
-> Learn more about activators here.
+> Learn more about activators [here](Natural-Language-Understanding).
 
 ## Channels
 
@@ -73,7 +73,7 @@ _Amazon Alexa, Google Actions, Facebook Messenger and Slack - are examples of ch
 
 JAICF is a multi-channel (or multi-platform) framework meaning that a single agent can work simultaneously in many channels.
 
-> Learn more about channels here.
+> Learn more about channels [here](Channels).
 
 ## Managers
 
