@@ -1,18 +1,18 @@
 Channel in terms of JAICF is a messaging or voice platform that actually receives a user's requests through some user interface.
 
-# Supported platforms
+# Currently supported platforms
 
 ### Voice assistants
 
-* Amazon Alexa
-* Google Actions
-* Aimybox
+* [Aimybox](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/aimybox)
+* [Amazon Alexa](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/alexa)
+* [Google Actions](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/google-actions)
 
 ### Messengers
 
-* Facebook Messenger
-* Telegram
-* Slack
+* [Facebook Messenger](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/facebook)
+* [Slack](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/slack)
+* [Telegram](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/telegram)
 
 # Multi-channel support
 
