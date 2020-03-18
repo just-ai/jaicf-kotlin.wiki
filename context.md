@@ -5,6 +5,8 @@ JAICF transparently manages the state of `BotContext` storing and fetching it fo
 
 > Learn more about managers here.
 
+# How to use
+
 ```kotlin
 state("name") {
     action {
@@ -16,6 +18,21 @@ state("name") {
 
 Here the value from `context.result` is saved to the client-scoped data map in the `context`.
 On the next request from the same user JAICF will fetch their `context` and "name" variable will be available via `context.client["name"]`.
+
+### Delegation
+
+Due to the [Kotlin property delegation feature](https://kotlinlang.org/docs/reference/delegated-properties.html#storing-properties-in-a-map), you can use context as a source to delegate typed properties in your own data classes.
+
+```kotlin
+class GameController(context: BotContext) {
+    var gamers: Int? by context.client
+    var currentTurn: Int? by context.client
+}
+```
+
+With such declaration of `gamers` and `currentTurn` you can operate with these typed variables that will be automatically obtained and stored accordingly to the `context.client` map on read/write.
+Thus you don't have to invoke a type-less `context["gamers"]` or `context["currentTurn"] = 1`.
+Instead of this you can simply access an appropriate variable like `controller.gamers` or `controller.currentTurn = 1`.
 
 ## Client scope
 
