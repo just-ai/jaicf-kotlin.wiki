@@ -53,3 +53,30 @@ tasks {
     }
 }
 ```
+
+# runInTest block
+
+There is a special `runInTest` block that is invokes only if scenario is running in test mode.
+This block can be used inside the `action` block of any state:
+
+```kotlin
+action {
+    var gamers: Int? = null
+    
+    ...
+
+    runInTest {
+        gamers = getVar("gamers") as? Int
+    }
+}
+```
+
+This block is running with [TestActionContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/test/context/TestActionContext.kt) that contains additional helper functions that can be used in test mode.
+
+# Random
+
+JAICF contains special helper `random` function that returns a random element from the list.
+This is helpful for such cases as responding with a random text reply to the user.
+
+When running in test mode, this method always returns a first element.
+A helper `sayRandom` method always replies with the first text reply.
