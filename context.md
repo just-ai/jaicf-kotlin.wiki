@@ -1,9 +1,9 @@
 [BotContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/BotContext.kt) instance is available through `context` in the action block.
 It can be used by scenario to store temp-, session- and client-scoped arbitrary data, related to the current user.
 
-JAICF transparently manages the state of `BotContext` storing and fetching it for each user's request using managers.
+JAICF transparently manages the state of `BotContext` storing and fetching it for each user's request using **managers**.
 
-> Learn more about managers here.
+> Learn more about managers [here](Environments).
 
 # How to use
 

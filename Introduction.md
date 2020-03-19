@@ -84,7 +84,7 @@ JAICF provides a persistence layer that loads and stores data transparently for 
 
 _MapDB, Mongo DB - are examples of managers in JAICF._
 
-> Learn more about managers here.
+> Learn more about managers [here](Environments).
 
 ## Servers
 
@@ -104,7 +104,7 @@ fun main() {
 }
 ```
 
-> Learn more about servers here.
+> Learn more about different servers [here](Environments).
 
 # Where to go next
 

@@ -109,7 +109,7 @@ fun main() {
 }
 ```
 
-Here you can see how a single [Ktor server](https://ktor.io) can be started to serve requests to both webhook endpoints of your JAICF `gameClockBot`.
+Here you can see how a single [Ktor server](Ktor) can be started to serve requests for both webhook endpoints of your JAICF `gameClockBot`.
 
 Here is another example that shows how can be served a Facebook Messenger requests:
 
