@@ -4,7 +4,7 @@ That is why this abstraction has been named `Reactions` - it provides a ways to 
 
 # How to use
 
-Each channel in JAICF creates it's own channel-related [Reactions](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/reactions/Reactions.kt) implementation and provides it through the [ActionContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/ActionContext.kt) to the action block of the scenario. Once the state is activated, JAICF executes it's action block in context of this object, thus reactions interface becomes available for response building and dialogue state managing. Here is a simple example:
+Each channel in JAICF creates its own channel-related [Reactions](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/reactions/Reactions.kt) implementation and provides it through the [ActionContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/ActionContext.kt) to the action block of the scenario. Once the state is activated, JAICF executes its action block in context of this object, thus reactions interface becomes available for response building and dialogue state managing. Here is a simple example:
 
 ```kotlin
         state("fallback", noContext = true) {
@@ -23,7 +23,7 @@ Each channel in JAICF creates it's own channel-related [Reactions](https://githu
 ```
 
 Here you can see how `reactions` is used.
-Once a "fallback" state is activated, JAICF executes it's action block.
+Once a "fallback" state is activated, JAICF executes its action block.
 Reactions instance contains `say` method to send a raw text in the response to the user.
 
 > Channel that received a request and created this `Reactions` is responsive for this function invocation handling.

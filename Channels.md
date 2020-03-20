@@ -81,7 +81,7 @@ At the same time a channel-related native methods could be used as well via null
 
 > Learn more about reactions [here](reactions).
 
-As you can see, every channel in JAICF **defines it's own** [BotRequest](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/api/BotRequest.kt) and [Reactions](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/reactions/Reactions.kt) **implementations** enabling the conversational agent to achieve a channel-specific features.
+As you can see, every channel in JAICF **defines its own** [BotRequest](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/api/BotRequest.kt) and [Reactions](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/reactions/Reactions.kt) **implementations** enabling the conversational agent to achieve a channel-specific features.
 
 This makes JAICF a multi-platform solution for chatbots and voice assistants building.
 

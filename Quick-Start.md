@@ -1,8 +1,8 @@
-In this quick start guide you will create a JAICF project from an existing template and then we'll go briefly through it's sources.
+In this quick start guide you will create a JAICF project from an existing template and then we'll go briefly through its sources.
 
 ## 1. Create a new project
 
-To create a new project you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due it's native support of [Kotlin language](https://kotlinlang.org/).
+To create a new project you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due its native support of [Kotlin language](https://kotlinlang.org/).
 
 ![Template project](https://i.imgur.com/NWOoEY2.png)
 
@@ -110,7 +110,7 @@ Every state could be _activated_ by different activators like Intent that is rec
 Here is a `MainScenario` object that contains two root states named _main_ and _fallback_.
 The main state can be activated by `WELCOME` intent of Dialogflow NLU engine. The second state named _fallback_ is activated each time the user speaks something that is not handled by any other activators of any state. That is why it is named `catchAll()` activator.
 
-Once the user speaks something that is recognised as a `WELCOME` intent (like "hi", "hello there" end etc.), JAICF activates a corresponding state _main_ and executes it's _action_ block. The same regarding the _fallback_ state.
+Once the user speaks something that is recognised as a `WELCOME` intent (like "hi", "hello there" end etc.), JAICF activates a corresponding state _main_ and executes its _action_ block. The same regarding the _fallback_ state.
 
 This scenario responds with simple "Hi there!" string once the _main_ state is activated and "I have nothing to say yet..." on _fallback_.
 

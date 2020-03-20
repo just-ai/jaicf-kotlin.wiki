@@ -5,7 +5,7 @@
 # Example
 
 Here is a [ready to use template](https://github.com/just-ai/jaicf-template) that can be used to deploy your JAICF project to Heroku cloud with a single click.
-You can investigate it's [Procfile](https://github.com/just-ai/jaicf-template/blob/master/Procfile) and [build.gradle.kts](https://github.com/just-ai/jaicf-template/blob/master/build.gradle.kts) to learn how you can integrate your JAICF project with Heroku cloud.
+You can investigate its [Procfile](https://github.com/just-ai/jaicf-template/blob/master/Procfile) and [build.gradle.kts](https://github.com/just-ai/jaicf-template/blob/master/build.gradle.kts) to learn how you can integrate your JAICF project with Heroku cloud.
 
 # How to use
 

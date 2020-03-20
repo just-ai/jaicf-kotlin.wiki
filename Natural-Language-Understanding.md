@@ -49,7 +49,7 @@ Here you can see how activators are used to define that a particular state of th
 
 > Learn more about activators [here](activators).
 
-_Once the user says something that can be recognised as "WELCOME" intent, the "main" state is activated and it's action block is executed by JAICF. The same regarding Alexa's "LAUNCH" event and "/start" regex._
+_Once the user says something that can be recognised as "WELCOME" intent, the "main" state is activated and its action block is executed by JAICF. The same regarding Alexa's "LAUNCH" event and "/start" regex._
 
 > Learn more about scenario DSL, states and actions [here](Scenario-DSL).
 

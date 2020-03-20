@@ -47,7 +47,7 @@ val helloWorldBot = BotEngine(
 )
 ```
 
-Some channels provide it's own implementation of [EventActivator](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/event/EventActivator.kt).
+Some channels provide its own implementation of [EventActivator](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/event/EventActivator.kt).
 Thus if you create an **Alexa-only** agent, you may omit `BaseEventActivator` from the `activators` array:
 
 ```kotlin
