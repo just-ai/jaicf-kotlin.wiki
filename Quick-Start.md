@@ -43,7 +43,7 @@ This launches a conversation between Google Assistant and your JAICF project.
 
 _Template project doesn't implement much interesting dialogue scenario thus it ends the session on every user's phrase that doesn't math to greeting intent._
 
-# A bit explanations
+# A bit of explanations
 
 Now we are going to go through the project's source briefly to understand in general how it works.
 
@@ -67,6 +67,8 @@ dependencies {
     implementation("io.ktor:ktor-server-netty:$ktor")
 }
 ```
+
+> Learn more about JAICF installing options [here](Installing).
 
 ## Scenario
 

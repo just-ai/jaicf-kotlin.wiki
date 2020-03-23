@@ -1,5 +1,6 @@
 #### [Home](https://github.com/just-ai/jaicf-kotlin/wiki)
 #### [Quick Start](Quick-Start)
+#### [Installing](Installing)
 #### [Introduction](Introduction)
 #### [Natural Language Understanding](Natural-Language-Understanding)
 * [Caila](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/caila)
