@@ -15,15 +15,15 @@ _Please refer to the related JAICF component documentation to learn how to appen
 
 ```groovy
 plugins {
-    kotlin("jvm") version "1.3.70"
+    id 'org.jetbrains.kotlin.jvm' version '1.3.71'
 }
 repositories {
     mavenCentral()
     jcenter()
 }
 dependencies {
-    implementation(kotlin("stdlib"))
-    implementation("com.justai.jaicf:core:$jaicfVersion")
+    implementation "org.jetbrains.kotlin:kotlin-stdlib"
+    implementation "com.justai.jaicf:core:$jaicfVersion"
 }
 ```
 
