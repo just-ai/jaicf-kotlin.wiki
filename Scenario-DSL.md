@@ -24,9 +24,28 @@ object MainScenario : Scenario(
 Each scenario may declare a list of dependent scenarios that will be appended to the current scenario model by JAICF automatically. This list should be passed to the **Scenario** constructor as showed above.
 This is useful if your scenario actually depends from other scenarios - known as _sub-scenarios_ - that could be invoked from the current one.
 
+## Multiple scenarios merging
+
+Big projects may contain multiple scenarios that should be merged into single scenario before the `BotEngine` initialization.
+
+```kotlin
+val bot = BotEngine(
+    model = MainScenario.model + SecondScenario.model + ThirdScenario.model,
+    ...
+)
+```
+
 ## init
 
-All scenario building logic should be placed into _init_ block of your scenario class.
+All scenario building logic should be placed into `init` block of your scenario class.
+
+```kotlin
+object MainScenario : Scenario() {
+    init {
+        state("main") {...}
+    }
+}
+```
 
 # States
 
@@ -66,18 +85,22 @@ These objects can be used in the action block to manage the dialogue and build a
 As a rule [reactions](reactions) object is used to build a response and change the state of the dialogue.
 
 ```kotlin
-action {
-    reactions.run {
-        say("Okay $break200ms See you latter then! Bye bye!")
-
-        actions?.endConversation()
-        alexa?.run {
-            stopAudioPlayer()
-            endSession()
+state("stop") {
+    activators {...}
+    action {
+        reactions.run {
+            say("Okay $break200ms See you latter then! Bye bye!")
+    
+            actions?.endConversation()
+            alexa?.run {
+                stopAudioPlayer()
+                endSession()
+            }
+    
         }
-
     }
 }
+
 ```
 
 > Learn more about action block [here](action).
