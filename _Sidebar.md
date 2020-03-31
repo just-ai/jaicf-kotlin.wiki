@@ -17,6 +17,7 @@
 * [Telegram](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/telegram)
 #### [Scenario DSL](Scenario-DSL)
 * [state](state)
+* [fallback](fallback)
 * [activators](activators)
 * [action](action)
 * [reactions](reactions)

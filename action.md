@@ -3,27 +3,31 @@ Each action block is executed in the context of [ActionContext](https://github.c
 It contains _request-related_ instances of [BotContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/BotContext.kt), [ActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/context/ActivatorContext.kt), [BotRequest](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/api/BotRequest.kt) and [Reactions](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/reactions/Reactions.kt).
 These objects can be used in the action block to manage the dialogue and build a response.
 
-As a rule `reactions` object is used to build a response and change the state of the dialogue.
+As a rule [reactions](reactions) interface is used to build a response and change the state of the dialogue.
 
 ```kotlin
-            action {
-                reactions.run {
-                    say("Okay $break200ms See you latter then! Bye bye!")
+action {
+    reactions.run {
+        // Say goodbye in all channels
+        say("Okay $break200ms See you latter then! Bye bye!")
 
-                    actions?.endConversation()
-                    alexa?.run {
-                        stopAudioPlayer()
-                        endSession()
-                    }
+        // End conversation in Google Actions channel
+        actions?.endConversation()
 
-                }
-            }
+        // Stop player and end session in Alexa channel
+        alexa?.run {
+            stopAudioPlayer()
+            endSession()
+        }
+    }
+}
 ```
 
-> Learn more about reactions [here](reactions).
+## Interfaces
 
-> Learn more about request [here](request).
+There is a list of interfaces that are available in each `action` block:
 
-> Learn more about context [here](context).
-
-> Learn more about activator [here](activator).
+* [request](request)
+* [reactions](reactions)
+* [context](context)
+* [activator](activator)

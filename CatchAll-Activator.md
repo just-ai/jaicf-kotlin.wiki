@@ -1,8 +1,9 @@
 [CatchAllActivator](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/catchall/CatchAllActivator.kt) can be used in JAICF project to handle any user's query request that wasn't handled by any other activator.
 
-_Usually this activator is used to handle fallback queries when user says something that is not expected at the current state of the dialogue._
+Usually this activator is used to handle all raw user's input for some purposes (for example, if user dictates a text of reminder note).
 
-Another user-case is to handle all raw user's input for some purposes (for example, if user dictates a text of reminder note).
+It also can be used as a fallback state to handle a request that can't be handled by any other state.
+We recommend to use a [fallback](fallback) builder for this purposes.
 
 # How to use
 

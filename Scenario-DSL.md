@@ -24,9 +24,9 @@ object MainScenario : Scenario(
 Each scenario may declare a list of dependent scenarios that will be appended to the current scenario model by JAICF automatically. This list should be passed to the **Scenario** constructor as showed above.
 This is useful if your scenario actually depends from other scenarios - known as _sub-scenarios_ - that could be invoked from the current one.
 
-## Multiple scenarios merging
+## Composing multiple scenarios
 
-Big projects may contain multiple scenarios that should be merged into single scenario before the `BotEngine` initialization.
+Big projects may contain multiple scenarios that should be concatenated into a single scenario before the `BotEngine` initialization.
 
 ```kotlin
 val bot = BotEngine(
@@ -54,6 +54,12 @@ State describes a particular state of the dialogue with JAICF agent.
 This enables you to build context-aware scenarios once inner state cannot be activated before its parent state is activated.
 
 > Learn more about states [here](state)
+
+## Fallback state
+
+Each time the user sends a request that can't be handled by any state of the scenario, a _fallback_ state will be activated without a changing the current dialogue's context.
+
+> Learn more about fallback state [here](fallback)
 
 # Activators
 
