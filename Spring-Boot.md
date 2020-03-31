@@ -37,21 +37,16 @@ tasks.withType<KotlinCompile> {
 
 Use [HttpBotChannelServlet](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/channel/http/HttpBotChannelServlet.kt) for [HttpBotChannel](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/channel/http/HttpBotChannel.kt) endpoints.
 
-Here is an example of Amazon Alexa channel configuration:
+Here is an example of [Amazon Alexa channel](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/alexa) configuration:
 
 ```kotlin
 @Configuration
 class Context {
 
-    @Bean
-    fun alexaServlet() {
-        return ServletRegistrationBean(
-            HttpBotChannelServlet(AlexaChannel(helloWorldBot)),
-            "/alexa"
-        ).apply {
-            setLoadOnStartup(1)
-        }
-    }
+    @WebServlet("/")
+    class AlexaController: HttpBotChannelServlet(
+        AlexaChannel(helloWorldBot)
+    )
 }
 ```
 
