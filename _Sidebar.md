@@ -15,6 +15,7 @@
 * [Facebook Messenger](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/facebook)
 * [Slack](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/slack)
 * [Telegram](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/telegram)
+* [Алиса](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/yandex-alice)
 #### [Scenario DSL](Scenario-DSL)
 * [state](state)
 * [fallback](fallback)
