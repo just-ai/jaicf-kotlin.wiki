@@ -38,7 +38,8 @@ Then go to two existing intents and enable fulfilment for each in the bottom of 
 Great! You have created a new JAICF project and connected it with Dialogflow agent.
 Now it is time to test how it works.
 
-Just click on **Google Assistant** link on right side bar and then click on **Talk to my test app** button.
+Just click on **Integrations** -> **Google Assistant** link on the left side bar and then click **Test** button in a pop-up window. Click the **Talk to my test app** button in the Assistant emulator then.
+
 This launches a conversation between Google Assistant and your JAICF project.
 
 _Template project doesn't implement much interesting dialogue scenario thus it ends the session on every user's phrase that doesn't math to greeting intent._
