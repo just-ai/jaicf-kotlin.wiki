@@ -89,17 +89,11 @@ object MainScenario: Scenario() {
             }
         }
 
-        state("fallback", noContext = true) {
-            activators {
-                catchAll()
-            }
-
-            action {
-                reactions.say("I have nothing to say yet...")
-                reactions.actions?.run {
-                    say("Bye bye!")
-                    endConversation()
-                }
+        fallback {
+            reactions.say("I have nothing to say yet...")
+            reactions.actions?.run {
+                say("Bye bye!")
+                endConversation()
             }
         }
     }
@@ -117,7 +111,7 @@ Once the user speaks something that is recognised as a `WELCOME` intent (like "h
 
 This scenario responds with simple "Hi there!" string once the _main_ state is activated and "I have nothing to say yet..." on _fallback_.
 
-You can see how the _fallback_ state's action reacts when the request is going from Google Actions channel.
+You can see how the _fallback_ action reacts when the request is going from Google Actions channel.
 
 ```kotlin
 reactions.actions?.run {
@@ -127,7 +121,7 @@ reactions.actions?.run {
 ```
 
 Here is a [Kotlin extensions](https://kotlinlang.org/docs/reference/extensions.html) power activated!
-When the user says something that is not handled by other states (catchAll), your scenario responds with the same "I have nothing to say yet..." but adds one more reply - "Bye bye!" and ends a conversation.
+When the user says something that is not handled by other states (fallback), your scenario responds with the same "I have nothing to say yet..." but adds one more reply - "Bye bye!" and ends a conversation.
 `endConversation()` is a channel-related method of Google Actions channel library that switches off the Google Assistant microphone and exists from your Action.
 
 Here you can see how it is easy to create conversational scenarios that can work simultaneously via different channels, but has logic forks for some of them.
