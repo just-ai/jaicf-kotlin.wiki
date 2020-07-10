@@ -106,3 +106,4 @@ fun main() {
 
 Here you've learned about the main concepts and components of JAICF.
 Good next step after this is to dive into each component details by links provided above, or learn the code of [examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples) that show how to use these components in practice.
+Also if you didn't try our [Quick Start](Quick-Start) yet, it's good time to do this!
