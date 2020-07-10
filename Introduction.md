@@ -30,17 +30,11 @@ object MainScenario: Scenario() {
             }
         }
 
-        state("fallback", noContext = true) {
-            activators {
-                catchAll()
-            }
-
-            action {
-                reactions.say("I have nothing to say yet...")
-                reactions.actions?.run {
-                    say("Bye bye!")
-                    endConversation()
-                }
+        fallback {
+            reactions.say("I have nothing to say yet...")
+            reactions.actions?.run {
+                say("Bye bye!")
+                endConversation()
             }
         }
     }
