@@ -11,3 +11,7 @@ And this tutorial will tell you about how to create your first bot with integrat
 # 1. Create first project in [JAICP Application Panel](https://app.jaicp.com/)
 ![Create first project in JAICP](https://i.imgur.com/5r35CCv.gif)
 
+2. Create your first channel in JAICP Application Panel
+![Create first channel](https://i.imgur.com/wsfuFoh.gifv)
+
+
