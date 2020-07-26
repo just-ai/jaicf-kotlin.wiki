@@ -31,4 +31,4 @@ Paste this template's URL [jaicf-jaicp-caila-template](https://github.com/just-a
 1. Copy your API token from Project Settings in JAICP Application Panel and paste it into src/main/conf/jaicp.properties
 2. And run `PollingConnection.kt`. At this step your bot will continuously ask JAICP services if there're some new channels or new messages for channels. And, as far as we have created some Chat Widget, it now will be first widget to write to your bot.
 
-![First run](https://i.imgur.com/b5trlLv.gif)
+![First run](https://i.imgur.com/W9y941r.gif)
