@@ -9,5 +9,5 @@ Just AI Conversational Platform, or, to put it simply, **JAICP**, can provide a 
 And this tutorial will tell you about how to create your first bot with integration in JAICP.
 
 # 1. Create first project in [JAICP Application Panel](https://app.jaicp.com/)
-![Create first project in JAICP](https://imgur.com/a/0ftt3Ty)
+![Create first project in JAICP](https://i.imgur.com/5r35CCv.gif)
 
