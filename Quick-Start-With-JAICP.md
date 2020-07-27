@@ -34,7 +34,7 @@ Paste this template's URL [jaicf-jaicp-caila-template](https://github.com/just-a
 ![First run](https://i.imgur.com/Ivc1QQb.png)
 
 # Dive into code
-Sweeping through code we can find connectors, configurations and scenario 
+Sweeping through code we can find connectors, configuration data classes and scenario 
 
 ## Connectors
 JAICP Provides two ways of how to connect your bot to infrastructure - PolingConnection and WebhookConnection.
@@ -65,4 +65,40 @@ This is default way of connection when you create your project in JAICP Applicat
 ### Webhook
 Webhook connection for JAICP is good old webhook from your application to infrastructure. You can establish connection using exposed HTTP URL using services like [ngrok](https://ngrok.com) or [localhost.run](https://localhost.run). 
 Select webhook connection type in JAICP Application Panel and paste acquired link.
-![Setting Webhook](https://i.imgur.com/f3Gt9Ml.png)
+
+![Setting Webhook](https://i.imgur.com/sy4xngr.png)
+
+## Configurations and CAILA NLU
+
+Using CAILA NLU in scenario requires developer to add CailaIntentActivator. Here's the way to create it.
+```kotlin
+val cailaNLUSettings = CailaNLUSettings(
+    accessToken = accessToken, // jaicp access token from JAICP Application Panel
+    confidenceThreshold = 0.2 // threshold for intent recognition
+)
+val templateBot = BotEngine(
+    model = MainScenario.model,
+    defaultContextManager = contextManager,
+    activators = arrayOf(
+        CailaIntentActivator.Factory(cailaNLUSettings),
+        RegexActivator,
+        CatchAllActivator
+    )
+)
+```
+
+After creating project from template, you will have several basic intents, which you can edit or test in test widget.
+![CailaIntents](https://i.imgur.com/5V7yvB7.png)
+
+[jaicf-jaicp-caila-template](https://github.com/just-ai/jaicf-jaicp-caila-template) has some declared states to reply whenever intent is activated. 
+```kotlin
+state("Hello") {
+    activators {
+        intent("Hello")
+    }
+
+    action {
+        reactions.say("Hi there!")
+    }
+}
+```
