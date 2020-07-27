@@ -28,7 +28,41 @@ Create a new project using **File > New > Project from version Control** from th
 Paste this template's URL [jaicf-jaicp-caila-template](https://github.com/just-ai/jaicf-jaicp-caila-template) and click **Clone**.
 
 # 4. And the last steps. Run it! 
-1. Copy your API token from Project Settings in JAICP Application Panel and paste it into src/main/conf/jaicp.properties
+1. Copy your API token from Project Settings in JAICP Application Panel and paste it into `src/main/conf/jaicp.properties`
 2. And run `PollingConnection.kt`. At this step your bot will continuously ask JAICP services if there're some new channels or new messages for channels. And, as far as we have created some Chat Widget, it now will be first widget to write to your bot.
 
 ![First run](https://i.imgur.com/Ivc1QQb.png)
+
+# Dive into code
+Sweeping through code we can find connectors, configurations and scenario 
+
+## Connectors
+JAICP Provides two ways of how to connect your bot to infrastructure - PolingConnection and WebhookConnection.
+
+### Polling
+Polling connection is a way of connection, when your application continuously queries infrastructure if there are some new requests to process,
+and then send responses. Example of connection is provided in [jaicf-jaicp-caila-template](https://github.com/just-ai/jaicf-jaicp-caila-template).
+```kotlin
+fun main() {
+    JaicpPollingConnector(
+        templateBot,
+        accessToken,
+        channels = listOf(
+            ChatApiChannel,
+            ChatWidgetChannel,
+            TelephonyChannel,
+            TelegramChannel,
+            ActionsFulfillment.ActionsFulfillmentSDK
+        )
+    ).runBlocking()
+}
+```
+
+The best about polling connection is that it does not require **exposed HTTP URL**. And if you work with channels, like **Facebook**, which require constant webhook connection, you can create Facebook channel in **JAICP Application Panel**, set webhook URL to JAICP, and poll requests by your bot. _No ngrok or hosting required to debug your application._ 
+
+This is default way of connection when you create your project in JAICP Application Panel.
+
+### Webhook
+Webhook connection for JAICP is good old webhook from your application to infrastructure. You can establish connection using exposed HTTP URL using services like [ngrok](https://ngrok.com) or [localhost.run](https://localhost.run). 
+Select webhook connection type in JAICP Application Panel and paste acquired link.
+![Setting Webhook](https://i.imgur.com/f3Gt9Ml.png)
