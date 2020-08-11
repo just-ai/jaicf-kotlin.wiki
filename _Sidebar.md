@@ -1,6 +1,6 @@
 #### [Home](https://github.com/just-ai/jaicf-kotlin/wiki)
 #### [Quick Start](Quick-Start)
-#### [Quick Start with JAICP](Quick-Start with JAICP)
+#### [Quick Start with JAICP](Quick-Start-With-JAICP)
 #### [Installing](Installing)
 #### [Introduction](Introduction)
 #### [Natural Language Understanding](Natural-Language-Understanding)
