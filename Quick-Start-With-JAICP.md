@@ -106,7 +106,13 @@ You can add new intents in JAICP Application Panel, then train project classifie
 
 # Where to go next
 
-In this quick start guide you've learned how to create a new JAICF project with JAICP integration and simple dialogue scenario. JAICP integration can do much more things, and here you can learn more about it here: 
+In this quick start guide you've learned how to create a new JAICF project with JAICP integration and simple dialogue scenario, there are so many things to learn about framework itself, like:
+* [cross-platform support](Channels)
+* [managing a dialogue state](Scenario-DSL)
+* [automatic testing](Testing)
+* and much more
+
+And more things you can do with JAICP:
 
 * [cross-platform support](Channels)
 * [managing a dialogue state](Scenario-DSL)
