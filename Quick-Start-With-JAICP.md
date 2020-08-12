@@ -9,12 +9,12 @@ Just AI Conversational Platform, or, to put it simply, **JAICP**, can provide a 
 5. Automated dialogs statistics and logs;
 6. ...and many other cool features!
 
-# 1. Create first project in [JAICP Application Panel](https://app.jaicp.com/)
+# 1. Create first project in [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart)
 Let's create first project with polling connection. Polling connection is great for debugging, because it doesn't require exposed HTTP URL.
 
 ![Create first project in JAICP](https://i.imgur.com/5r35CCv.gif)
 
-# 2. Create your first channel in [JAICP Application Panel](https://app.jaicp.com/)
+# 2. Create your first channel in [JAICP Application Panel](https://app.jaicp.com/?utm_source=github&utm_medium=article&utm_campaign=quickstart )
 Let's create a chat widget. This channel is great for debugging, and it also can be customized and deployed to your website.
 
 ![Create first channel](https://i.imgur.com/wsfuFoh.gif)
