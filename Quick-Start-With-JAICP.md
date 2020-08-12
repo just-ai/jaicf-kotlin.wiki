@@ -112,11 +112,4 @@ In this quick start guide you've learned how to create a new JAICF project with 
 * [automatic testing](Testing)
 * and much more
 
-And more things you can do with JAICP:
-
-* [cross-platform support](Channels)
-* [managing a dialogue state](Scenario-DSL)
-* [automatic testing](Testing)
-* and much more
-
 To dive into the JAICF, we recommend to go next through the [Introduction section](Introduction) and check for [some JAICF project examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples).
