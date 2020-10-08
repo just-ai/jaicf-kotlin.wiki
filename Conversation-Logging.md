@@ -1,4 +1,3 @@
-# Conversation Logging
 **Conversation Logging feature** allows you to register interactions between user and bot, also bringing option to obfuscate sensitive data. JAICF provides several abstractions and default implementations to solve conversation logging issue.
 ```kotlin
 val templateBot = BotEngine(
