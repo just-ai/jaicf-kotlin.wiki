@@ -72,4 +72,4 @@ Once request is processed and all reactions are created, we can obfuscate `BotRe
 ## What next?
 You may take a look at `Slf4jConversationLogger` or `JaicpConversationLogger` implementations before creating a new custom one, or use existing ones.
 
-There is also a built-in implementation of `ConversationLogObfuscator` for [CAILA NLU](Caila) - `CailaNamedEntityObfuscator` that either hides all found entities in request, or hides only entities from list given.
+There is also a built-in implementation of `ConversationLogObfuscator` for [CAILA NLU](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/caila) - `CailaNamedEntityObfuscator` that either hides all found entities in request, or hides only entities from list given.
