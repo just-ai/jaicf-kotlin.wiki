@@ -31,6 +31,7 @@
 * [Ktor](Ktor)
 * [Spring Boot](Spring-Boot)
 * [Heroku](Heroku)
+* [Android](Android)
 * [MongoDB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mongo)
 * [MapDB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mapdb)
 #### [Testing](Testing)
