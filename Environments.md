@@ -20,3 +20,7 @@ Here is a persistence implementations that can be used to transparently store an
 
 * [MongoDB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mongo)
 * [MapDB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mapdb)
+
+# Others
+
+* [Android](Android)
