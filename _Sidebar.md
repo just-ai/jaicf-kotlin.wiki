@@ -7,7 +7,7 @@
 * [Caila](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/caila)
 * [Rasa](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/rasa)
 * [Dialogflow](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/dialogflow)
-* [regular xxpressions](Regex-Activator)
+* [regular expressions](Regex-Activator)
 * [catch all](CatchAll-Activator)
 #### [Channels](Channels)
 * [Aimybox](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/aimybox)
