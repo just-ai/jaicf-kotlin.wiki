@@ -45,7 +45,7 @@ Select this file from your disk and click on **Import** button accepting default
 4. Go to the Channels and click on Test of the Web widget channel
 5. Try it in action!
 
-![First run](http://g.recordit.co/lRUeyAk5Qy.gif)
+[Video](https://recordit.co/lRUeyAk5Qy)
 
 # Where to go next
 
