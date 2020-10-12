@@ -2,6 +2,14 @@ Channel in terms of JAICF is a messaging or voice platform that actually receive
 
 # Currently supported platforms
 
+### JAICP
+
+[JAICP](https://app.jaicp.com) (Just AI Conversational Platform) provides a wide range of channels for your chat and voice bots.
+Like telephony, web widget, live operators and others.
+Moreover JAICP transparently handles queries and reactions to store it to the internal database providing you with comprehensive conversations analytics tool.
+
+Learn more about JAICP and how to use it [here](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/jaicp).
+
 ### Voice assistants
 
 * [Aimybox](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/aimybox)
