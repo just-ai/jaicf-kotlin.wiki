@@ -1,5 +1,5 @@
 #### [Home](https://github.com/just-ai/jaicf-kotlin/wiki)
-#### [Quick Start](Quick-Start-With-JAICP)
+#### [Quick Start](Quick-Start)
 #### [Quick Start with Dialogflow](Quick-Start-With-Dialogflow)
 #### [Installing](Installing)
 #### [Introduction](Introduction)
