@@ -32,8 +32,8 @@ Paste this template's URL [jaicf-jaicp-caila-template](https://github.com/just-a
 Template project contains a ready to use model for CAILA NLU.
 It's placed in the file named _caila_import.json_ in the root directory.
 
-Click on the **CAILA** - **Intents** and then **Import**.
-Select this file from your disk and click on **Import** button accepting default settings.
+Click on the cog in the top right corner, select **Project properties** -> **Classifier** -> **Import CAILA project**.
+Select _caila_import.json_ file from your disk and click on **Save** button.
 
 > This appends one more intent named _Smalltalk_ to your NLU model.
 
