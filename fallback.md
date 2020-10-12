@@ -13,21 +13,6 @@ init {
 }
 ```
 
-## CatchAll activator
-
-Fallback builder utilises a [CatchAll activator](CatchAll-Activator).
-Thus you have to add it to the list of activators of the `BotEngine`:
-
-```kotlin
-val helloWorldBot = BotEngine(
-    model = HelloWorldScenario.model,
-    activators = arrayOf(
-        ...,
-        CatchAllActivator
-    )
-)
-```
-
 ## Dialogue context
 
 Fallback state doesn't change the current dialogue's context meaning that the next user's request will be processed in the same context as a previous one.
