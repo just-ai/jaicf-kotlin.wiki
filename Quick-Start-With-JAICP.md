@@ -18,16 +18,16 @@ Go to the **Channels** from the left menu bar and create new **Chat Widget** cha
 You can config the look and feel of the widget as you wish.
 We recommend to check "Send /start" and "Show close controls".
 
-# 3. Create a new project with code
+## 3. Create a new project with code
 
-This is a time to create some logic of your chatbot. To create a new Kotlin project you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due its native support of [Kotlin language](https://kotlinlang.org/).
+This is a time to create some logic of your chatbot. To create a new Kotlin project, you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due its native support of [Kotlin language](https://kotlinlang.org/).
 
 ![Template project](https://i.imgur.com/HiaFI3A.png)
 
 Create a new project using **File > New > Project from version Control** from the menu.
 Paste this template's URL [jaicf-jaicp-caila-template](https://github.com/just-ai/jaicf-jaicp-caila-template) and click **Clone**.
 
-# 4. Import CAILA NLU model
+## 4. Import CAILA NLU model
 
 Template project contains a ready to use model for CAILA NLU.
 It's placed in the file named _caila_import.json_ in the root directory.
@@ -37,7 +37,7 @@ Select this file from your disk and click on **Import** button accepting default
 
 > This appends one more intent named _Smalltalk_ to your NLU model.
 
-# 5. Test it!
+## 5. Test it!
 
 1. Copy your API token from Project Settings in JAICP Application Panel
 2. Paste it into `src/main/conf/jaicp.properties` of your source code
@@ -46,6 +46,18 @@ Select this file from your disk and click on **Import** button accepting default
 5. Try it in action!
 
 [Video](https://recordit.co/lRUeyAk5Qy)
+
+# Dive into the code
+
+You've created your very first JAICF project.
+By fact this project utilises JAICP features like CAILA NLU (to recognise user inputs) and channels (web widget in our example).
+
+Running locally on your PC, JAICF application connects to the JAICP project via `JaicpPollingConnector` and retrieves all messages from the users who wrote something in web widget. Once received the message, JAICF sends it to the CAILA NLU to recognise an intent and then processes this intent through the `MainScenario` activating an appropriate state and its action.
+
+# How to make changes 
+
+Now you may change your JAICF code and re-run it to see how responses are changed.
+For example, you can change reactions of your states, or add more intents to the CAILA model in the JAICP project and learn how to catch up these intents in your code.
 
 # Where to go next
 
