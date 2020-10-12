@@ -62,7 +62,7 @@ It is up to you how to design a dialogue using intents, events and regex as a st
 As you can see, activators in terms of JAICF are responsible for recognising the user's input and activating a corresponding states of the dialogue.
 JAICF provides the next types of activators:
 
-* Intent activators: [Caila](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/caila), [Rasa](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/rasa), [Alexa](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/alexa), [Dialogflow](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/dialogflow), [Actions Dialogflow Fulfillment](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/google-actions)
+* [Intent activators](activators#intent): [Caila](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/caila), [Rasa](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/rasa), [Alexa](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/alexa), [Dialogflow](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/dialogflow), [Actions Dialogflow Fulfillment](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/google-actions)
 * [Event activator](Event-Activator)
 * [Regex activator](Regex-Activator)
 * [CatchAll activator](CatchAll-Activator)
