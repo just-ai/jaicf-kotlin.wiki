@@ -59,6 +59,8 @@ Running locally on your PC, JAICF application connects to the JAICP project via 
 Now you may change your JAICF code and re-run it to see how responses are changed.
 For example, you can change reactions of your states, or add more intents to the CAILA model in the JAICP project and learn how to catch up these intents in your code.
 
+> Learn how JAICP transparently logs every interaction between the user and your chat bot, storing it to the _Analytics -> Dialogs_ section in JAICP Application Panel
+
 # Where to go next
 
 In this quick start guide you've learned how to create a new JAICF project with JAICP integration and simple dialogue scenario, there are so many things to learn about framework itself, like:
@@ -66,5 +68,7 @@ In this quick start guide you've learned how to create a new JAICF project with 
 * [managing a dialogue state](Scenario-DSL)
 * [automatic testing](Testing)
 * and much more
+
+You may also would like to learn [another version of this Quick start](Quick Start with Dialogflow) if you're familiar with Google Dialogflow tool. It covers the same steps but with Dialogflow usage.
 
 To dive into the JAICF, we recommend to go next through the [Introduction section](Introduction) and check for [some JAICF project examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples).
