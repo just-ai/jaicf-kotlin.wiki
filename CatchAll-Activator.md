@@ -23,20 +23,6 @@ state("fallback", noContext = true) {
 }
 ```
 
-## CatchAll configuration
-
-```kotlin
-val helloWorldBot = BotEngine(
-    model = HelloWorldScenario.model,
-    activators = arrayOf(
-        ...,
-        CatchAllActivator
-    )
-)
-```
-
-_Please note that `CatchAllActivator` should be places the last in the array of activators once it catches every query request from the user._
-
 # CatchAll context
 
 Once a `CatchAllActivator` activates some state, a [CatchAllActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/catchall/CatchAllActivatorContext.kt) instance becomes available through an `activator.catchAll` variable in the action block of this state.
