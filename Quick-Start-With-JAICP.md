@@ -1,108 +1,51 @@
-This tutorial will tell you about how to create your first bot with integration in JAICP.
+This tutorial shows how it's easy to create your first JAICF bot with JAICP and CAILA NLU.
 
-# A little about JAICP
-Just AI Conversational Platform, or, to put it simply, **JAICP**, can provide a lot of features for developers to efficiently create reliable conversational applications. And main of these features are:
-1. CAILA NLU Provider - easy-to-use classifiers, named entity recognition, pattern language, log labeling;
-2. Telephony integrations - incoming telephony channel and automated outgoing calls api;
-3. Huge amount of supported API and channel integrations: Salesforce, MS Azure, Dialogflow, Slack, Facebook, WeChat and many-many more to a total amount of 30+ integrations;
-4. Private cloud hosting for JAICF bots;
-5. Automated dialogs statistics and logs;
-6. ...and many other cool features!
+> [JAICP](https://app.jaicp.com) (Just AI Conversational Platform) provides a lot of features for conversational applications developers, like _CAILA NLU service_, _multiple integrations including telephony, text messengers, voice assistants and live operators_, _cloud hosting_ and _dialogue analytics_.
 
-# 1. Create first project in [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart)
-Let's create first project with polling connection. Polling connection is great for debugging, because it doesn't require exposed HTTP URL.
+## 1. Create JAICF project in JAICP
 
-![Create first project in JAICP](https://i.imgur.com/5r35CCv.gif)
+Log in to [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) and then create new _JAICF project_ in the list of your projects.
 
-# 2. Create your first channel in [JAICP Application Panel](https://app.jaicp.com/?utm_source=github&utm_medium=article&utm_campaign=quickstart )
-Let's create a chat widget. This channel is great for debugging, and it also can be customized and deployed to your website.
+![Create project in JAICP](https://i.imgur.com/9bX4IS2.gif)
 
-![Create first channel](https://i.imgur.com/wsfuFoh.gif)
+## 2. Create a Chat Widget channel
+
+This channel is great for testing and it also can be customised and installed to any website.
+Go to the **Channels** from the left menu bar and create new **Chat Widget** channel in the _Incoming channels_ section.
+
+![Create chat widget channel](http://g.recordit.co/h9zn3n761r.gif)
+
+You can config the look and feel of the widget as you wish.
+We recommend to check "Send /start" and "Show close controls".
 
 # 3. Create a new project with code
-To create a new project you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due its native support of [Kotlin language](https://kotlinlang.org/).
+
+This is a time to create some logic of your chatbot. To create a new Kotlin project you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due its native support of [Kotlin language](https://kotlinlang.org/).
 
 ![Template project](https://i.imgur.com/HiaFI3A.png)
 
 Create a new project using **File > New > Project from version Control** from the menu.
 Paste this template's URL [jaicf-jaicp-caila-template](https://github.com/just-ai/jaicf-jaicp-caila-template) and click **Clone**.
 
-# 4. And the last steps. Run it! 
-1. Copy your API token from Project Settings in JAICP Application Panel and paste it into `src/main/conf/jaicp.properties`
-2. And run `PollingConnection.kt`. At this step your bot will continuously ask JAICP services if there're some new channels or new messages for channels. And, as far as we have created some Chat Widget, it now will be first widget to write to your bot.
+# 4. Import CAILA NLU model
 
-![First run](https://i.imgur.com/Ivc1QQb.png)
+Template project contains a ready to use model for CAILA NLU.
+It's placed in the file named _caila_import.json_ in the root directory.
 
-# Dive into code
-Sweeping through code we can find connectors, configuration data classes and scenario 
+Click on the **CAILA** - **Intents** and then **Import**.
+Select this file from your disk and click on **Import** button accepting default settings.
 
-## Connectors
-JAICP Provides two ways of how to connect your bot to infrastructure - PolingConnection and WebhookConnection.
+> This appends one more intent named _Smalltalk_ to your NLU model.
 
-### Polling
-Polling connection is a way of connection, when your application continuously queries infrastructure if there are some new requests to process,
-and then send responses. Example of connection is provided in [jaicf-jaicp-caila-template](https://github.com/just-ai/jaicf-jaicp-caila-template).
-```kotlin
-fun main() {
-    JaicpPollingConnector(
-        templateBot,
-        accessToken,
-        channels = listOf(
-            ChatApiChannel,
-            ChatWidgetChannel,
-            TelephonyChannel,
-            TelegramChannel,
-            ActionsFulfillment.ActionsFulfillmentSDK
-        )
-    ).runBlocking()
-}
-```
+# 5. Test it!
 
-The best about polling connection is that it does not require **exposed HTTP URL**. And if you work with channels, like **Facebook**, which require constant webhook connection, you can create Facebook channel in **JAICP Application Panel**, set webhook URL to JAICP, and poll requests by your bot. _No ngrok or hosting required to debug your application._ 
+1. Copy your API token from Project Settings in JAICP Application Panel
+2. Paste it into `src/main/conf/jaicp.properties` of your source code
+3. Run `PollingConnection.kt`
+4. Go to the Channels and click on Test of the Web widget channel
+5. Try it in action!
 
-This is default way of connection when you create your project in JAICP Application Panel.
-
-### Webhook
-Webhook connection for JAICP is good old webhook from your application to infrastructure. You can establish connection using exposed HTTP URL using services like [ngrok](https://ngrok.com) or [localhost.run](https://localhost.run). 
-Select webhook connection type in JAICP Application Panel and paste acquired link.
-
-![Setting Webhook](https://i.imgur.com/sy4xngr.png)
-
-## Configurations and CAILA NLU
-
-Using CAILA NLU in scenario requires developer to add CailaIntentActivator. Here's the way to create it.
-```kotlin
-val cailaNLUSettings = CailaNLUSettings(
-    accessToken = accessToken, // jaicp access token from JAICP Application Panel
-    confidenceThreshold = 0.2 // threshold for intent recognition
-)
-val templateBot = BotEngine(
-    model = MainScenario.model,
-    defaultContextManager = contextManager,
-    activators = arrayOf(
-        CailaIntentActivator.Factory(cailaNLUSettings),
-        RegexActivator,
-        CatchAllActivator
-    )
-)
-```
-
-After creating project from template, you will have several basic intents, which you can edit or test in test widget.
-![CailaIntents](https://i.imgur.com/5V7yvB7.png)
-
-[jaicf-jaicp-caila-template](https://github.com/just-ai/jaicf-jaicp-caila-template) has some declared states to reply whenever intent is activated. 
-```kotlin
-state("Hello") {
-    activators {
-        intent("Hello")
-    }
-
-    action {
-        reactions.say("Hi there!")
-    }
-}
-```
-You can add new intents in JAICP Application Panel, then train project classifier and use it in your bot. Intent activation threshold can be customized with parameters of `CailaNLUSettings` class.
+![First run](http://g.recordit.co/lRUeyAk5Qy.gif)
 
 # Where to go next
 
