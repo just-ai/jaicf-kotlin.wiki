@@ -35,10 +35,9 @@ val helloWorldBot = BotEngine(
 )
 ```
 
-# Groups and named groups
+# Matcher
 
 Once a `RegexActivator` activates some state, a [RegexActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/regex/RegexActivatorContext.kt) instance becomes available through an `activator.regex` variable in the action block of this state.
-This object contains `groups` and `namedGroups` extracted from the user's request.
 
 ```kotlin
 state("state1") {
@@ -47,7 +46,7 @@ state("state1") {
     }
 
     action {
-        val number = activator.regex?.namedGroups["number"]
+        val number = activator.regex?.group("number")
         reactions.say("Your number is $number")
     }
 }
