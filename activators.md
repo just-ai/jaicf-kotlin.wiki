@@ -58,3 +58,109 @@ state("main") {
 
 In the example above "inner" state can be activated once a dialogue is in state "/other".
 You can think about this as a mix-in feature.
+
+# Available activators
+
+JAICF provides a set of available activators that can be used in your scenarios.
+
+### intent
+
+Activates state if a NLU service has recognised the intent with the given name.
+
+Generates an instance of [IntentActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/intent/IntentActivatorContext.kt) depending on the particular NLU service that has recognised an intent.
+
+```kotlin
+state("state1") {
+  activators {
+    intent("MyIntent")
+    intent("AnotherIntent")
+  }
+
+  action {
+    val intent = activator.intent?.intent
+  }
+}
+```
+
+### anyIntent
+
+Activates state if a NLU service has recognised any intent. Useful if you don't want to define exact intent names.
+
+Generates an instance of [IntentActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/intent/IntentActivatorContext.kt) depending on the particular NLU service that has recognised an intent.
+
+```kotlin
+state("state1") {
+  activators {
+    anyIntent()
+  }
+}
+```
+
+### event
+
+Activates state if your bot has received a named event.
+
+Generates [EventActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/event/EventActivatorContext.kt) instance.
+
+```kotlin
+state("state1") {
+  activators {
+    event(AlexaEvent.LAUNCH)
+  }
+
+  action {
+    val event = activator.event?.event
+  }
+}
+```
+
+### anyEvent
+
+Activates state if your bot has received any event.
+
+Generates [EventActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/event/EventActivatorContext.kt) instance.
+
+```kotlin
+state("state1") {
+  activators {
+    anyEvent()
+  }
+}
+```
+
+### regex
+
+Activates state if the user's query matches with the given regular expression.
+
+Generates [RegexActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/regex/RegexActivatorContext.kt) that contains a matched pattern and matching result.
+
+```kotlin
+state("state1") {
+  activators {
+    regex(".*")
+    regex(Pattern.compile("[a-z]+"))
+  }
+
+  action {
+    val pattern = activator.regex?.pattern
+    val matcher = activator.regex?.matcher
+  }
+}
+```
+
+### catchAll
+
+Activates state if any query was received:
+
+```kotlin
+state("state1") {
+  activators {
+    catchAll()
+  }
+
+  action {
+    val query = request.input
+  }
+}
+```
+
