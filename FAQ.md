@@ -18,7 +18,8 @@ JAICF is built on massive experience of [Just AI](https://just-ai.com) engineers
 
 ### 4. How to start using?
 
-There is a [Quick Start](https://github.com/just-ai/jaicf-kotlin/wiki/Quick-Start) that shows how it's easy to start building with JAICF.
+There is a [Quick Start](Quick-Start) that shows how it's easy to start building with JAICF.
+[Introduction](Introduction) section describes all features and principles of JAICF in details.
 
 ### 5. How to install?
 
