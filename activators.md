@@ -101,6 +101,7 @@ state("state1") {
 Activates state if your bot has received a named event.
 
 Generates [EventActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/event/EventActivatorContext.kt) instance.
+_Learn more about event activator [here](Event-Activator)._
 
 ```kotlin
 state("state1") {
@@ -133,6 +134,7 @@ state("state1") {
 Activates state if the user's query matches with the given regular expression.
 
 Generates [RegexActivatorContext](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/regex/RegexActivatorContext.kt) that contains a matched pattern and matching result.
+_Learn more about regex activator [here](Regex-Activator)._
 
 ```kotlin
 state("state1") {
@@ -150,7 +152,8 @@ state("state1") {
 
 ### catchAll
 
-Activates state if any query was received:
+Activates state if any query was received.
+_Learn more about catchAll activator [here](CatchAll-Activator)._
 
 ```kotlin
 state("state1") {
