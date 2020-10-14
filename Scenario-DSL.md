@@ -81,16 +81,6 @@ Here you can see that _launch_ state will be activated once the user says someth
 
 > Learn more about activators [here](activators).
 
-## Activation algorithm
-
-Once user's request was received via one of the channel, JAICF tries to find an appropriate state evaluating activators in the order they was declared in your `BotEngine` instance.
-To select and activate dialogue state, JAICF:
-
-1. Tries child states of the current one and states, that is available from the current state (_fromState_ property)
-2. If there is no state that can be activated, JAICF then looks on the current state
-3. If current state cannot handle the request, JAICF goes through root states
-4. If there is no root state that can handle an input, JAICF activates fallback in the current state or in the root of the scenario without changing the dialogue context
-
 # Action
 
 An action block of the state contains a Kotlin code that should be executed once the state is activated.
@@ -133,3 +123,13 @@ JAICF selects the next state to activate and invokes its action block with [Acti
 
 Action block can use reactions to build a response and change the dialogue's state (jump to another dialogue state for example).
 Once the execution is finished, JAICF returns a resulting response to the user.
+
+## State activation algorithm
+
+Once user's request was received via one of the channel, JAICF tries to find an appropriate state evaluating activators in the order they was declared in your `BotEngine` instance.
+To select and activate dialogue state, JAICF:
+
+1. Tries child states of the current one and states, that is available from the current state (_fromState_ property)
+2. If there is no state that can be activated, JAICF then looks on the current state
+3. If current state cannot handle the request, JAICF goes through root states
+4. If there is no root state that can handle an input, JAICF activates fallback in the current state or in the root of the scenario without changing the dialogue context
