@@ -50,12 +50,12 @@ object MainScenario : Scenario() {
 # States
 
 Each scenario contains at least one **state**.
-State describes a particular state of the dialogue with JAICF agent.
+State describes a particular state of the dialogue with JAICF agent and can contain nested states.
 This enables you to build context-aware scenarios once inner state cannot be activated before its parent state is activated.
 
 > Learn more about states [here](state)
 
-## Fallback state
+# Fallback state
 
 Each time the user sends a request that can't be handled by any state of the scenario, a _fallback_ state will be activated without a changing the current dialogue's context.
 
@@ -80,6 +80,16 @@ state("launch") {
 Here you can see that _launch_ state will be activated once the user says something that can be recognised by Alexa or Dialogflow as Alexa's LAUNCH event or Dialogflow's WELCOME intent.
 
 > Learn more about activators [here](activators).
+
+## Activation algorithm
+
+Once user's request was received via one of the channel, JAICF tries to find an appropriate state evaluating activators in the order they was declared in your `BotEngine` instance.
+To select and activate dialogue state, JAICF:
+
+1. Tries child states of the current one and states, that is available from the current state (_fromState_ property)
+2. If there is no state that can be activated, JAICF then looks on the current state
+3. If current state cannot handle the request, JAICF goes through root states
+4. If there is no root state that can handle an input, JAICF activates fallback in the current state or in the root of the scenario without changing the dialogue context
 
 # Action
 
