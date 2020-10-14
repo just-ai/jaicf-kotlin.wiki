@@ -44,3 +44,11 @@ JAICF is the same Kotlin framework as many others.
 Thus applications based on JAICF can be ran on [any environment](Environments) that can run JVM.
 
 On development stage JAICF can be ran locally right on your PC for debugging purposes and then been deployed to any cloud or even be ran on Android device.
+
+### 10. How to contribute to JAICF?
+
+JAICF is free and open-source. Thus [there are many ways](https://github.com/just-ai/jaicf-kotlin/blob/master/CONTRIBUTING.md) how you can contribute to JAICF including issue posting, bug fixing and others.
+
+### 11. Is there any community?
+
+Yes, we're glad to see you in our [Slack community](https://join.slack.com/t/jaicf/shared_invite/zt-duq07hx2-w_c71O8BnKDCIqhSXflRjA) where you can ask any JAICF-related questions and be in touch with the latests releases.
