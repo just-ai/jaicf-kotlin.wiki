@@ -69,6 +69,6 @@ In this quick start guide you've learned how to create a new JAICF project with 
 * [automatic testing](Testing)
 * and much more
 
-You may also would like to learn [another version of this Quick start](Quick Start with Dialogflow) if you're familiar with Google Dialogflow tool. It covers the same steps but with Dialogflow usage.
+You may also would like to learn [another version of this Quick start](Quick-Start-with-Dialogflow) if you're familiar with Google Dialogflow tool. It covers the same steps but with Dialogflow usage.
 
 To dive into the JAICF, we recommend to go next through the [Introduction section](Introduction), [FAQ](FAQ) and check for [some JAICF project examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples).
