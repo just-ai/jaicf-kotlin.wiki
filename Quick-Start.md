@@ -40,7 +40,7 @@ Select _caila_import.json_ file from your disk and click on **Save** button.
 ## 5. Test it!
 
 1. Copy your API token from Project Settings in JAICP Application Panel
-2. Paste it into `src/main/conf/jaicp.properties` of your source code
+2. Paste it into `src/main/resources/jaicp.properties` of your source code
 3. Run `PollingConnection.kt`
 4. Go to the Channels and click on Test of the Web widget channel
 5. Try it in action!
