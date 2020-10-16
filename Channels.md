@@ -58,7 +58,7 @@ Thanks to Kotlin extensions feature, it is possible to use `request.telegram?`, 
 
 > Learn more about request [here](request).
 
-Here is another example that hows how to build a channel-specified responses.
+Here is another example that shows how to build a channel-specified responses.
 
 ```kotlin
 state("cancel") {
