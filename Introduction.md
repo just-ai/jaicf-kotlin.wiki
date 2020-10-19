@@ -47,6 +47,8 @@ Each JAICF conversational agent (chatbot or voice assistant skill) contains at l
 
 # JAICF components
 
+![JAICF components](https://i.imgur.com/TPWI7dr.png)
+
 JAICF is a modular framework that contains multiple components.
 All these components are used by JAICF to clue scenarios with persistent layer, channels and NLU engine transparently for the developer.
 
