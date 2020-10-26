@@ -131,6 +131,5 @@ Once user's request was received via one of the channel, JAICF tries to find an 
 To select and activate dialogue state, JAICF:
 
 1. Tries child states of the current one and states, that is available from the current state (_fromState_ property)
-2. If there is no state that can be activated, JAICF then looks on the current state
-3. If current state cannot handle the request, JAICF goes through root states
-4. If there is no root state that can handle an input, JAICF activates fallback in the current state or in the root of the scenario without changing the dialogue context
+2. If there is no state that can be activated, JAICF then looks for all child states of the current's parent state
+3. If there is no state that can be activated, JAICF then goes to the parent's state and repeats step 2 until state is not found
