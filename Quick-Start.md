@@ -85,7 +85,7 @@ For example, you can change reactions of your states, or add more intents to the
 
 ## 6. Host your bot at JAICP Cloud
 
-Till now you has been running your chatbot on your local PC.
+Till now you have been running your chatbot on your local PC.
 But when you're ready to make it public for users, you have to deploy it to any cloud hosting.
 JAICP provides a ready to use cloud environment that can serve your JAICF projects.
 
