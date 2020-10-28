@@ -71,19 +71,35 @@ And now your bot can handle some new messages like _"How are you"_. Try it in th
 
 ![Import CAILA NLU model](http://g.recordit.co/PWN5sBAmW7.gif)
 
-# Dive into the code
+### Dive into the code
 
 You've created your very first JAICF project.
 By fact this project utilises JAICP features like CAILA NLU (to recognise user inputs) and channels (web widget in our example).
 
 Running locally on your PC, JAICF application connects to the JAICP project via `JaicpPollingConnector` and retrieves all messages from the users who wrote something in web widget. Once received the message, JAICF sends it to the CAILA NLU to recognise an intent and then processes this intent through the `MainScenario` activating an appropriate state and its action.
 
-# How to make changes 
+### How to make changes 
 
 Now you may change your JAICF code and re-run it to see how responses are changed.
 For example, you can change reactions of your states, or add more intents to the CAILA model in the JAICP project and learn how to catch up these intents in your code.
 
+## 6. Host your bot at JAICP Cloud
+
+Till now you has been running your chatbot on your local PC.
+But when you're ready to make it public for users, you have to deploy it to any cloud hosting.
+JAICP provides a ready to use cloud environment that can serve your JAICF projects.
+
+To deploy your project just create a new JAICF project in [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) and select **JAICP Cloud** in _Runtime environment_ section.
+Then pick **External template** in _Initial code_ section and point your project to your Github repo URL.
+Then add some channels like Chat widget in the _Channels_ section and wait until JAICP builds and deploy your project automatically.
+
+![Deploy to JAICP Cloud](http://g.recordit.co/L2w9qCHqA2.gif)
+
+Once it's built and deployed you can open your web widget and type some test messages to be sure that your chatbot works as expected.
+
 > Learn how JAICP transparently logs every interaction between the user and your chat bot, storing it to the _Analytics -> Dialogs_ section in JAICP Application Panel
+
+Once you're ready with your local changes in the source code, you just have to commit and push it to your Github repo - JAICP automatically triggers a new deployment and your new chatbot's version runs in the JAICP Cloud shortly.
 
 # Where to go next
 
