@@ -36,16 +36,7 @@ state("pause") {
 
 ## EventActivator configuration
 
-```kotlin
-val helloWorldBot = BotEngine(
-    model = HelloWorldScenario.model,
-    activators = arrayOf(
-        ...,
-        BaseEventActivator,
-        ...
-    )
-)
-```
+Event activator is built-in into every `BotEngine` by default and doesn't require any additional configuration.
 
 Some channels provide its own implementation of [EventActivator](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/activator/event/EventActivator.kt).
 Thus if you create an **Alexa-only** agent, you may omit `BaseEventActivator` from the `activators` array:
