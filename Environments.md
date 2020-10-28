@@ -10,6 +10,14 @@ Please learn how to use each of them by the manuals listed below.
 
 * [Ktor](Ktor)
 * [Spring Boot](Spring-Boot)
+
+# Clouds
+
+Once you're ready to go in production, you have to host your JAICF project anywhere in the cloud.
+Being the Kotlin application JAICF project can be ran on every Java-compatible cloud environment.
+Here we list some ready to use environments to speed-up your deployment.
+
+* [JAICP Cloud](JAICP-Cloud)
 * [Heroku](Heroku)
 
 # Databases
