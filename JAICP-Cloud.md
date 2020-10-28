@@ -16,6 +16,24 @@ Please investigate its `build.gradle.kts` and `JaicpServer.kt` to learn how to c
 
 There are simple steps you have to make to deploy your JAICF project to JAICP Cloud.
 
+### 0. Add JAICP dependencies
+
+Add following dependencies in your project's _build.gradle.kts_
+
+```kotlin
+dependencies {
+    implementation(kotlin("stdlib-jdk8"))
+
+    implementation("ch.qos.logback:logback-classic:$logback")
+
+    implementation("com.justai.jaicf:core:$jaicf")
+    implementation("com.justai.jaicf:jaicp:$jaicf")
+    implementation("com.justai.jaicf:caila:$jaicf")
+}
+```
+
+Replace `$jaicf` with the latest version of JAICF.
+
 ### 1. Create main class
 
 JAICP expects your JAICF project to be ran in special way using `JaicpServer`.
