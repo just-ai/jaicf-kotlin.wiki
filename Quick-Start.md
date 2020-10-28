@@ -101,6 +101,8 @@ Once it's built and deployed you can open your web widget and type some test mes
 
 Once you're ready with your local changes in the source code, you just have to commit and push it to your Github repo - JAICP automatically triggers a new deployment and your new chatbot's version runs in the JAICP Cloud shortly.
 
+> [Learn more](JAICP-Cloud) about JAICP Cloud
+
 # Where to go next
 
 In this quick start guide you've learned how to create a new JAICF project with JAICP integration and simple dialogue scenario, there are so many things to learn about framework itself, like:
