@@ -4,30 +4,54 @@ This tutorial shows how it's easy to create your first JAICF bot with JAICP and 
 
 ## 1. Create JAICF project in JAICP
 
-Log in to [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) and then create new _JAICF project_ in the list of your projects.
-
-![Create project in JAICP](https://i.imgur.com/9bX4IS2.gif)
+Log in to [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) and create a new _JAICF project_ in the list of your projects.
 
 ## 2. Create a Chat Widget channel
 
-This channel is great for testing and it also can be customised and installed to any website.
+This is a great channel for testing and moreover it also can be customised and installed to any website.
 Go to the **Channels** from the left menu bar and create new **Chat Widget** channel in the _Incoming channels_ section.
 
-![Create chat widget channel](http://g.recordit.co/h9zn3n761r.gif)
+![Create JAICF project in JAICP](http://g.recordit.co/HawtsaxfS1.gif)
 
-You can config the look and feel of the widget as you wish.
-We recommend to check "Send /start" and "Show close controls".
-
-## 3. Create a new project with code
+## 3. Create a new project from source codes
 
 This is a time to create some logic of your chatbot. To create a new Kotlin project, you have to have some appropriate IDE installed. We recommend to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) due its native support of [Kotlin language](https://kotlinlang.org/).
 
-![Template project](https://i.imgur.com/HiaFI3A.png)
+### 3.1 Fork a template
 
-Create a new project using **File > New > Project from version Control** from the menu.
-Paste this template's URL [jaicf-jaicp-caila-template](https://github.com/just-ai/jaicf-jaicp-caila-template) and click **Clone**.
+There is a ready to use [JAICF project template](https://github.com/just-ai/jaicf-jaicp-caila-template) available on Github.
+You have to **Fork** it, or create your own Github repo using this template (click on green button named **Use this template**).
 
-## 4. Import CAILA NLU model
+### 3.2 Create a new project from Github
+
+Once you've forked a template, create a new project from your Github repo.
+Click on _Create from Github_ in your IntelliJ IDEA and provide your Github repo _URL_. Click _Clone_ then.
+
+![Create IntelliJ IDEA project](http://g.recordit.co/KAkuSnTN9a.gif)
+
+After few moments a new project will be cloned and configured automatically.
+
+### 3.3 Provide JAICP access token
+
+Once the project has been cloned, you have to provide an _access token of your JAICP project_ to establish connectivity between your code and JAICP.
+
+Go to your project in [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart), open _Project properties_ and copy **API token** from _Location_ tab. Then return to the IntelliJ IDEA and paste this token to the _jaicp.properties_ file.
+
+![Copy API token](http://g.recordit.co/xMlClBCCNw.gif)
+
+## 4. Run it!
+
+All preparations are done! You've created a new JAICP project, cloned a template and linked your bot's code to the JAICP.
+Now it's time to test it.
+
+Just run `JaicpPoller.kt` file from your IntelliJ IDEA. Once it's ran, go back to the Channels page in the [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) and click **Test** button.
+
+This opens your chat widget and automatically sends the first request to your local machine.
+Try to type some messages to see how your bot responds.
+
+![Run](http://g.recordit.co/85ospuRqQH.gif)
+
+## 5. Import CAILA NLU model
 
 Template project contains a ready to use model for CAILA NLU.
 It's placed in the file named _caila_import.json_ in the root directory.
