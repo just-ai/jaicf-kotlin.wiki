@@ -53,23 +53,23 @@ Try to type some messages to see how your bot responds.
 
 ## 5. Import CAILA NLU model
 
-Template project contains a ready to use model for CAILA NLU.
-It's placed in the file named _caila_import.json_ in the root directory.
+By default, every new JAICP project creates a simple NLU model that contains only a _Hello_ and _Bye_ intents.
+This means that your bot can't react on any other messages yet.
+
+> Learn more about intents [here](Natural-Language-Understanding)
+
+You may add more intents to your NLU model using CAILA tab in the [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart).
+But template project already contains a ready to use model for CAILA NLU.
+It's placed in the file named _caila_import.json_ in the root directory of the source code.
+And you can simply import it to your project.
 
 Click on the cog in the top right corner, select **Project properties** -> **Classifier** -> **Import CAILA project**.
 Select _caila_import.json_ file from your disk and click on **Save** button.
 
-> This appends one more intent named _Smalltalk_ to your NLU model.
+This appends one more intent named _Smalltalk_ to your NLU model.
+And now your bot can handle some new messages like _"How are you"_. Try it in the web widget.
 
-## 5. Test it!
-
-1. Copy your API token from Project Settings in JAICP Application Panel
-2. Paste it into `src/main/resources/jaicp.properties` of your source code
-3. Run `JaicpPoller.kt`
-4. Go to the Channels and click on Test of the Web widget channel
-5. Try it in action!
-
-[Video](https://recordit.co/lRUeyAk5Qy)
+![Import CAILA NLU model](http://g.recordit.co/PWN5sBAmW7.gif)
 
 # Dive into the code
 
