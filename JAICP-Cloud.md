@@ -111,3 +111,8 @@ There are also dialogs between users and the bot available on the **Analytics** 
 This speed-ups the daily intents improvement routine.
 
 You can learn more about Dialogs feature [here](https://help.just-ai.com/#/docs/en/analytics/dialog_logs).
+
+# Persistence
+
+JAICP Cloud doesn't provide any built-in persistence layer to store your bot's [context](context).
+Thus you have to use some third-party solutions like [Mongo DB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mongo).
