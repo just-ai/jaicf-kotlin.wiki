@@ -90,10 +90,10 @@ But when you're ready to make it public for users, you have to deploy it to any 
 JAICP provides a ready to use cloud environment that can serve your JAICF projects.
 
 To deploy your project just create a new JAICF project in [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) and select **JAICP Cloud** in _Runtime environment_ section.
-Then pick **External template** in _Initial code_ section and point your project to your Github repo URL.
+Then pick **Connect to existing project** in _Initial code_ section and point your project to your Github repo URL on the **Location tab**.
 Then add some channels like Chat widget in the _Channels_ section and wait until JAICP builds and deploy your project automatically.
 
-![Deploy to JAICP Cloud](http://g.recordit.co/L2w9qCHqA2.gif)
+![Deploy to JAICP Cloud](http://g.recordit.co/JG9nZAJFei.gif)
 
 Once it's built and deployed you can open your web widget and type some test messages to be sure that your chatbot works as expected.
 
