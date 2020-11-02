@@ -93,8 +93,6 @@ To deploy your project just create a new JAICF project in [JAICP Application Pan
 Then pick **Connect to existing project** in _Initial code_ section and point your project to your Github repo URL on the **Location tab**.
 Then add some channels like Chat widget in the _Channels_ section and wait until JAICP builds and deploy your project automatically.
 
-![Deploy to JAICP Cloud](http://g.recordit.co/JG9nZAJFei.gif)
-
 Once it's built and deployed you can open your web widget and type some test messages to be sure that your chatbot works as expected.
 
 > Learn how JAICP transparently logs every interaction between the user and your chat bot, storing it to the _Analytics -> Dialogs_ section in JAICP Application Panel
