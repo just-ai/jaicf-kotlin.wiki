@@ -47,8 +47,23 @@ It is available through `context.session`.
 ## Temp scope
 
 Temp scoped map persists values only during the current request processing.
-This is a way to pass values over different hops between dialogue states.
+This is a way to pass values over different states between dialogue states when using `reactions.go()`.
 It is available through `context.temp`.
+
+```kotlin
+state("first") {
+    action {
+        context.temp["foo"] = "bar"
+        reactions.go("/second")
+    }
+}
+state("second") {
+    action {
+        val foo = context.temp["foo"] as? String
+        reactions.say(foo)
+    }
+}
+```
 
 ## Result
 
