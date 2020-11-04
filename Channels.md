@@ -10,6 +10,8 @@ Moreover JAICP transparently handles queries and reactions to store it to the in
 
 Learn more about JAICP and how to use it [here](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/jaicp).
 
+> JAICP also provides a [ready to use cloud environment](JAICP-Cloud) to serve your JAICF projects.
+
 ### Voice assistants
 
 * [Aimybox](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/aimybox)
