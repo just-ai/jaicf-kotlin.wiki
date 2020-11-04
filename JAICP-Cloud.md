@@ -108,6 +108,8 @@ JAICP provides a HTML button that can be used to deploy any JAICF project to the
 
 [![Deploy](https://just-ai.com/img/deploy-to-jaicp.svg)](https://app.jaicp.com/deploy?template=https://github.com/just-ai/jaicf-jaicp-caila-template)
 
+### How to use
+
 You can place it on any HTML page or on `README.md` file of your source codes on Github.
 Once the user clicks this button, JAICP automatically deploys a source code that is linked to this button.
 
@@ -124,6 +126,13 @@ For any third-party HTML page it should be changed to
 ```
 
 _Just replace `template` parameter with desired Github repository link to deploy it to JAICP._
+
+### CAILA NLU model import
+
+If your project requires some special CAILA NLU model with configured intents, entities and settings, you may place a `caila_import.json` file to the root of your Github project.
+JAICP automatically fetches this file on the first deploy and initialises CAILA with its content.
+
+> Please take a look on the [caila_import.json example](https://github.com/just-ai/jaicf-jaicp-caila-template/blob/master/caila_import.json)
 
 # Analytics and Logs
 
