@@ -106,6 +106,8 @@ Once you're ready with some local code changes, you just have to push it to the 
 
 JAICP provides a HTML button that can be used to deploy any JAICF project to the JAICP Cloud in a single click.
 
+[![Deploy](https://just-ai.com/img/deploy-to-jaicp.svg)](https://app.jaicp.com/deploy?template=https://github.com/just-ai/jaicf-jaicp-caila-template)
+
 You can place it on any HTML page or on `README.md` file of your source codes on Github.
 Once the user clicks this button, JAICP automatically deploys a source code that is linked to this button.
 
