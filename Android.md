@@ -11,5 +11,5 @@ We provide [JAICF library](https://github.com/just-ai/aimybox-android-sdk/tree/m
 
 This SDK simplifies development of voice-enabled Android and iOS applications providing a comprehensive voice-centric architecture and wide range of ready-to use libraries for speech recognition, speech synthesis and NLU.
 
-_To start using this library please read [documentation](https://github.com/just-ai/aimybox-android-sdk/tree/master/jaicf-api) and go through an [example](https://github.com/just-ai/aimybox-android-assistant/tree/jaicf/app)._
+_To start using this library please read [documentation](https://github.com/just-ai/aimybox-android-sdk/tree/master/jaicf-api) and go through an [template project for Android](https://github.com/just-ai/jaicf-android-template)._
 
