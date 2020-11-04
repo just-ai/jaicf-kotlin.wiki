@@ -87,15 +87,19 @@ For example, you can change reactions of your states, or add more intents to the
 
 Till now you have been running your chatbot on your local PC.
 But when you're ready to make it public for users, you have to deploy it to any cloud hosting.
-JAICP provides a ready to use cloud environment that can serve your JAICF projects.
+JAICP provides a [ready to use cloud environment](JAICP-Cloud) that can serve your JAICF projects.
 
-To deploy your project just create a new JAICF project in [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) and select **JAICP Cloud** in _Runtime environment_ section.
-Then pick **Connect to existing project** in _Initial code_ section and point your project to your Github repo URL on the **Location tab**.
-Then add some channels like Chat widget in the _Channels_ section and wait until JAICP builds and deploy your project automatically.
+To deploy your project just go to your Github repository with your fork of template and click on **Deploy to JAICP** button.
+This automatically redirects you to the JAICP and you have only to enter the name for a new JAICF project.
+Click **Create** then and add some channels (like _Chat Widget_) on the _Channels_ page.
 
-Once it's built and deployed you can open your web widget and type some test messages to be sure that your chatbot works as expected.
+> Please note that building and deploying may take a couple of minutes.
 
-> Learn how JAICP transparently logs every interaction between the user and your chat bot, storing it to the _Analytics -> Dialogs_ section in JAICP Application Panel
+Once the project is built and deployed, you can open the web widget and type some test messages to be sure that your chatbot works as expected.
+
+> Learn how JAICP transparently logs every interaction between the user and your chat bot, storing it to the _Analytics -> Dialogs_ section in JAICP Application Panel.
+
+### Local development
 
 Once you're ready with your local changes in the source code, you just have to commit and push it to your Github repo - JAICP automatically triggers a new deployment and your new chatbot's version runs in the JAICP Cloud shortly.
 
