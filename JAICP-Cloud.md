@@ -72,33 +72,56 @@ And configure main class that utilises `JaicpServer`:
 application {
     mainClassName = "com.justai.jaicf.template.connections.JaicpServerKt"
 }
+
+tasks.withType<com.justai.jaicf.plugins.jaicp.build.JaicpBuild> {
+    mainClassName.set(application.mainClassName)
+}
 ```
 
 > Learn more about JAICP build plugin [here](https://github.com/just-ai/jaicf-kotlin/tree/master/gradle-plugins/jaicp-build-plugin)
 
 ### 3. Push your JAICF project to Git repository
 
-JAICP fetches projects only from any Git repositories like Github.
+JAICP fetches projects only from any Git repositories like [Github](https://github.com).
 Thus you have to push your project's sources to some Git repository before you can deploy it to JAICP.
 
 ### 4. Create JAICF project on JAICP
 
-In your [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) create a new JAICF project with **JAICP Cloud** in _Runtime environment_ section and **External template** in _Initial code_ section.
+In your [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) create a new JAICF project with **JAICP Cloud** in _Runtime environment_ section and **Connect to existing project** in _Initial code_ section.
 Then paste your JAICF project's Git repository URL and click **Create**.
-
-![Deploy to JAICP Cloud](http://g.recordit.co/L2w9qCHqA2.gif)
 
 ### 5. Append channels
 
 On the _Channels_ panel add required channels.
 
-> Note that you have to append only those types of channels that are presented in your JaicpServer configuration.
+> Note that you have to append only those types of channels that are presented in your `JaicpServer` configuration.
 
 Once the very first channel is created, JAICP automatically starts to build and deploy your project.
 
 ### 6. Push changes to source codes
 
-Once you're ready with some changes, you just have to push it to the same Git repository - JAICP automatically fetches and deploys these changes to the Cloud.
+Once you're ready with some local code changes, you just have to push it to the same Git repository - JAICP automatically fetches and deploys these changes to the Cloud.
+
+# JAICP button
+
+JAICP provides a HTML button that can be used to deploy any JAICF project to the JAICP Cloud in a single click.
+
+You can place it on any HTML page or on `README.md` file of your source codes on Github.
+Once the user clicks this button, JAICP automatically deploys a source code that is linked to this button.
+
+To place this button on your Github project's `README.md` just add
+
+```markdown
+[![Deploy](https://just-ai.com/img/deploy-to-jaicp.svg)](https://app.jaicp.com/deploy)
+```
+
+For any third-party HTML page it should be changed to
+
+```html
+<a href="https://app.jaicp.com/deploy?template=https://github.com/just-ai/jaicf-jaicp-caila-template"><img src="https://just-ai.com/img/deploy-to-jaicp.svg"></a>
+```
+
+_Just replace `template` parameter with desired Github repository link to deploy it to JAICP._
 
 # Analytics and Logs
 
