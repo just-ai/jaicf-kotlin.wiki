@@ -88,7 +88,7 @@ Thus you have to push your project's sources to some Git repository before you c
 ### 4. Create JAICF project on JAICP
 
 In your [JAICP Application Panel](https://app.jaicp.com/register?utm_source=github&utm_medium=article&utm_campaign=quickstart) create a new JAICF project with **JAICP Cloud** in _Runtime environment_ section and **Connect to existing project** in _Initial code_ section.
-Then paste your JAICF project's Git repository URL and click **Create**.
+Then paste your JAICF project's Git repository URL on the **Location** tab and click **Create**.
 
 ### 5. Append channels
 
