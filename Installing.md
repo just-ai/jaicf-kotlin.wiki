@@ -6,8 +6,16 @@ In all examples below you have to replace `$jaicfVersion` with the latest versio
 
 ## Components
 
-Each JAICF component like channel or NLU connector should be added to the build configuration directly using separate library.
+Each JAICF component like [channel](Channels) or [NLU connector](Natural-Language-Understanding) should be added to the build configuration directly using separate library.
 The version of component's library is the same as for `core` component that should be present in your build configuration for each JAICF project.
+
+For example, to make your project ready for [Amazon Alexa](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/alexa) you have to provide its library in dependencies section of your _build.gradle_:
+
+`implementation("com.justai.jaicf:alexa:$jaicfVersion")`
+
+If you'd like to use [CAILA NLU](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/caila) to recognise users' requests and build your scenario using [intents](activators#intent), you have to provide:
+
+`implementation("com.justai.jaicf:caila:$jaicfVersion")`
 
 _Please refer to the related JAICF component documentation to learn how to append it to your configuration._
 
