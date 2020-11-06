@@ -168,3 +168,7 @@ You can learn more about Dialogs feature [here](https://help.just-ai.com/#/docs/
 
 JAICP Cloud doesn't provide any built-in persistence layer to store your bot's [context](context).
 Thus you have to use some third-party solutions like [Mongo DB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mongo).
+
+# Environment variables
+
+JAICP Cloud automatically propagates `JAICP_API_TOKEN` environment variable to your JAICF instance that contains a value of the current JAICP project API token. Thus you don't have to save this token in your source code.
