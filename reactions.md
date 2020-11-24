@@ -45,7 +45,11 @@ _Please note that not every channel supports this type of reply._
 
 ### buttons
 
-`buttons` method appends buttons array to the response.
+`buttons` method appends buttons array to the response. Can also activate states, for example:
+```kotlin
+reactions.buttons("How are you?" to "/HowAreYou", "Bye" to "/GoodBye")
+```
+And when user clicks the button `How are you?` state `/HowAreYou` will be activated.
 
 _Please note that not every channel supports this type of reply._
 
