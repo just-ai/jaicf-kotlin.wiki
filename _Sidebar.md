@@ -32,7 +32,7 @@
 * [Ktor](Ktor)
 * [Spring Boot](Spring-Boot)
 * [JAICP Cloud](JAICP-Cloud)
-* [AWS-Lambda](AWS Lambda)
+* [AWS Lambda](AWS-Lambda)
 * [Heroku](Heroku)
 * [Android](Android)
 * [MongoDB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mongo)
