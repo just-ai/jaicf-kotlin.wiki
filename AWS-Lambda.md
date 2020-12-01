@@ -6,7 +6,7 @@
 
 JAICF provides a built-in support of AWS Lambda for every [Alexa skill powered with JAICF](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/alexa).
 
-Also it's possible to use an AWS built-in [DynamoDB](https://aws.amazon.com/dynamodb) database to persist the users' data using [context](context) _client_ map.
+Also it's possible to use an AWS built-in [DynamoDB](https://aws.amazon.com/dynamodb) database to transparently persist the users' data using [context](context) _client_ map.
 
 # How to use
 
