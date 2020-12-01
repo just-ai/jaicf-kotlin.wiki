@@ -19,6 +19,7 @@ Here we list some ready to use environments to speed-up your deployment.
 
 * [JAICP Cloud](JAICP-Cloud)
 * [Heroku](Heroku)
+* [AWS Lambda](AWS-Lambda)
 
 # Databases
 
