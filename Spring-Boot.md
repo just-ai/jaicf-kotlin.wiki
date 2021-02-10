@@ -41,6 +41,7 @@ Here is an example of [Amazon Alexa channel](https://github.com/just-ai/jaicf-ko
 
 ```kotlin
 @Configuration
+@ServletComponentScan
 class Context {
 
     @WebServlet("/")
