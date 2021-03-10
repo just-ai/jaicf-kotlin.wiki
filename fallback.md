@@ -1,7 +1,7 @@
 Each time the user sends a request that can't be handled by any state of the scenario, a _fallback_ state will be activated without a changing the current dialogue's context.
 
 ```kotlin
-init {
+Scenario {
     state("state1") {
         activators {...}
         action {...}
@@ -22,7 +22,7 @@ Fallback state doesn't change the current dialogue's context meaning that the ne
 It's possible to use `fallback` as an inner state:
 
 ```kotlin
-init {
+Scenario {
     state("state1") {
         activators {...}
         action {...}
