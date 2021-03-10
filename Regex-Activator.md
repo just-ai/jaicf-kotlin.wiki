@@ -26,7 +26,7 @@ state("state1") {
 
 ```kotlin
 val helloWorldBot = BotEngine(
-    model = HelloWorldScenario,
+    scenario = HelloWorldScenario,
     activators = arrayOf(
         ...,
         RegexActivator,
