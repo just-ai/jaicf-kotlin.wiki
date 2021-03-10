@@ -17,7 +17,7 @@ The main idea of JAICF is to combine multiple platform libraries, NLU engines, p
 Scenario DSL is a power of JAICF. It enables a developer to write a dialogue scenario of the conversational agent in a declarative manner using [Kotlin context-oriented capabilities](https://proandroiddev.com/an-introduction-context-oriented-programming-in-kotlin-2e79d316b0a2). Here is a simple example:
 
 ```kotlin
-val mainScenario = Scenario {
+val MainScenario = Scenario {
     state("main") {
         activators {
             intent(DialogflowIntent.WELCOME)
@@ -30,9 +30,9 @@ val mainScenario = Scenario {
 
     fallback {
         reactions.say("I have nothing to say yet...")
-        reactions.actions?.run {
-            say("Bye bye!")
-            endConversation()
+        actions {
+            reactions.say("Bye bye!")
+            reactions.endConversation()
         }
     }
 }
@@ -47,24 +47,24 @@ Each JAICF conversational agent (chatbot or voice assistant skill) contains at l
 ![JAICF components](https://i.imgur.com/TPWI7dr.png)
 
 JAICF is a modular framework that contains multiple components.
-All these components are used by JAICF to clue scenarios with persistent layer, channels and NLU engine transparently for the developer.
+All these components are used by JAICF to glue scenarios with persistent layers, channels, and NLU engines transparently for the developer.
 
 > Learn more about how to install JAICF components using different build tools [here](Installing).
 
 ## Activators
 
 Activators are used to activate a state of the dialogue scenario.
-In fact _every activator tries to handle a user's request_ to your JAICF agent and find the next state of the scenario regarding the current one. Each JAICF agent should to have at least one activator configuration. 
+In fact _every activator tries to handle a user's request_ to your JAICF agent and find the next state of the scenario regarding the current one. Each JAICF agent should have at least one activator configuration. 
 
-_Dialogflow, Rasa and JAICP Caila - are examples of activators in JAICF._
+_Dialogflow, Rasa, and JAICP Caila - are examples of activators in JAICF._
 
 > Learn more about activators [here](Natural-Language-Understanding).
 
 ## Channels
 
-Channel is an interface between JAICF dialogue scenario and some text or voice platform.
+Channel is an interface between the JAICF dialogue scenario and some text or voice platform.
 
-_Amazon Alexa, Google Actions, Facebook Messenger and Slack - are examples of channels in JAICF._
+_Amazon Alexa, Google Actions, Facebook Messenger, and Slack - are examples of channels in JAICF._
 
 JAICF is a multi-channel (or multi-platform) framework meaning that a single agent can work simultaneously in many channels.
 
@@ -72,7 +72,7 @@ JAICF is a multi-channel (or multi-platform) framework meaning that a single age
 
 ## Managers
 
-During the agent's lifecycle there are some data that should be persisted between user's requests to the agent.
+During the agent's lifecycle, there are some data that should be persisted between the user's requests to the agent.
 Dialogue state details, some arbitrary user- or session-related variables - are examples of such data.
 
 JAICF provides a persistence layer that loads and stores data transparently for the developer using managers.
@@ -104,5 +104,5 @@ fun main() {
 # Where to go next
 
 Here you've learned about the main concepts and components of JAICF.
-Good next step after this is to dive into each component details by links provided above, or learn the code of [examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples) that show how to use these components in practice.
-Also if you didn't try our [Quick Start](Quick-Start) yet, it's good time to do this!
+Good next step after this is to dive into each component details by links provided above or learn the code of [examples](https://github.com/just-ai/jaicf-kotlin/tree/master/examples) that show how to use these components in practice.
+Also if you didn't try our [Quick Start](Quick-Start) yet, it's a good time to do this!
