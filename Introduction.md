@@ -17,25 +17,22 @@ The main idea of JAICF is to combine multiple platform libraries, NLU engines, p
 Scenario DSL is a power of JAICF. It enables a developer to write a dialogue scenario of the conversational agent in a declarative manner using [Kotlin context-oriented capabilities](https://proandroiddev.com/an-introduction-context-oriented-programming-in-kotlin-2e79d316b0a2). Here is a simple example:
 
 ```kotlin
-object MainScenario: Scenario() {
-
-    init {
-        state("main") {
-            activators {
-                intent(DialogflowIntent.WELCOME)
-            }
-
-            action {
-                reactions.say("Hi there!")
-            }
+val mainScenario = Scenario {
+    state("main") {
+        activators {
+            intent(DialogflowIntent.WELCOME)
         }
 
-        fallback {
-            reactions.say("I have nothing to say yet...")
-            reactions.actions?.run {
-                say("Bye bye!")
-                endConversation()
-            }
+        action {
+            reactions.say("Hi there!")
+        }
+    }
+
+    fallback {
+        reactions.say("I have nothing to say yet...")
+        reactions.actions?.run {
+            say("Bye bye!")
+            endConversation()
         }
     }
 }
