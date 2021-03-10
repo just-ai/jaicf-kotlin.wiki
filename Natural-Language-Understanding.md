@@ -27,19 +27,17 @@ Every JAICF dialogue scenario contains a set of _states_ that can be activated b
 Here is a simple example:
 
 ```kotlin
-object HelloWorldScenario: Scenario() {
-    init {
-        state("main") {
+val HelloWorldScenario = Scenario {
+    
+    state("main") {
+        activators {
+            intent(DialogflowIntent.WELCOME) // Dialogflow's WELCOME intent
+            event(AlexaEvent.LAUNCH)         // Alexa's LAUNCH event
+            regex("/start")                  // Simple regular expression
+        }
 
-            activators {
-                intent(DialogflowIntent.WELCOME) // Dialogflow's WELCOME intent
-                event(AlexaEvent.LAUNCH)         // Alexa's LAUNCH event
-                regex("/start")                  // Simple regular expression
-            }
-
-            action {
-                ...
-            }
+        action {
+            ...
         }
     }
 }
@@ -86,7 +84,7 @@ val dialogflowActivator = DialogflowIntentActivator.Factory(
 )
 
 val helloWorldBot = BotEngine(
-    model = HelloWorldScenario.model,
+    scenario = HelloWorldScenario,
     activators = arrayOf(
         AlexaActivator,
         dialogflowActivator,
