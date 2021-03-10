@@ -7,44 +7,44 @@ Here is an [example of JAICF scenario](https://github.com/just-ai/jaicf-kotlin/b
 
 # Scenario declaration
 
-Each scenario is a usual Kotlin [object](https://kotlinlang.org/docs/reference/object-declarations.html) or [class](https://kotlinlang.org/docs/reference/classes.html) that can have any constructor you wish.
-Scenario class or object must be inherited from JAICF **Scenario** class.
-It contains builder functions that allow to create dialogue scenario using JAICF DSL.
+Each scenario is an instance of the [Scenario](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/model/scenario/Scenario.kt) interface that should be built by using the [Scenario](https://github.com/just-ai/jaicf-kotlin/blob/master/core/src/main/kotlin/com/justai/jaicf/builder/Scenario.kt) function.
 
+There are multiple ways you can obtain and hold the Scenario object depends on your use-case:
+
+* Option 1. The preferred one. Simply save your scenario in a variable.
 ```kotlin
-object MainScenario : Scenario(
-    dependencies = listOf(GameSetupScenario, GameLoopScenario)
-) {
- ...
+val MainScenario = Scenario {
+  // your scenario code
+}
+```
+This variable can be either top-level or inside an object or a class.
+```kotlin
+object MainScenario {
+  val scenario = Scenario {
+    // your scenario code
+  }
 }
 ```
 
-## Scenario dependencies
-
-Each scenario may declare a list of dependent scenarios that will be appended to the current scenario model by JAICF automatically. This list should be passed to the **Scenario** constructor as showed above.
-This is useful if your scenario actually depends from other scenarios - known as _sub-scenarios_ - that could be invoked from the current one.
+* Option 2. If you prefer using scenarios as objects or classes, you can inherit from Scenario interface and override `scenario` property using Scenario as [delegate](https://kotlinlang.org/docs/delegated-properties.html)
+```kotlin
+object MainScenario : Scenario {
+  override val scenario by Scenario {
+    // your scenario code
+  }
+}
+```
 
 ## Composing multiple scenarios
 
-Big projects may contain multiple scenarios that should be concatenated into a single scenario before the `BotEngine` initialization.
+Big projects may contain multiple scenarios that should be merged into a single scenario before the `BotEngine` initialization.
+You can use `append` infix function for this purposes.
 
 ```kotlin
 val bot = BotEngine(
-    model = MainScenario.model + SecondScenario.model + ThirdScenario.model,
+    scenario = MainScenario append SecondScenario append ThirdScenario,
     ...
 )
-```
-
-## init
-
-All scenario building logic should be placed into `init` block of your scenario class.
-
-```kotlin
-object MainScenario : Scenario() {
-    init {
-        state("main") {...}
-    }
-}
 ```
 
 # States
