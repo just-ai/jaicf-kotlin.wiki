@@ -76,25 +76,22 @@ dependencies {
 Let's look on the `MainScenario` source file.
 
 ```kotlin
-object MainScenario: Scenario() {
-
-    init {
-        state("main") {
-            activators {
-                intent(DialogflowIntent.WELCOME)
-            }
-
-            action {
-                reactions.say("Hi there!")
-            }
+val mainScenario = Scenario {
+    state("main") {
+        activators {
+            intent(DialogflowIntent.WELCOME)
         }
 
-        fallback {
-            reactions.say("I have nothing to say yet...")
-            reactions.actions?.run {
-                say("Bye bye!")
-                endConversation()
-            }
+        action {
+            reactions.say("Hi there!")
+        }
+    }
+
+    fallback {
+        reactions.say("I have nothing to say yet...")
+        reactions.actions?.run {
+            say("Bye bye!")
+            endConversation()
         }
     }
 }
@@ -135,7 +132,7 @@ To do that you have to instantiate a new `BotEngine` that holds your scenario an
 
 ```kotlin
 val templateBot = BotEngine(
-    model = MainScenario.model,
+    scenario = mainScenario,
     activators = arrayOf(
         ActionsDialogflowActivator,
         CatchAllActivator
