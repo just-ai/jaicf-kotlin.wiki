@@ -4,22 +4,20 @@ State describes a particular state of the dialogue and can contain inners states
 This enables to create context-aware agents.
 
 ```kotlin
-object MainScenario : Scenario() {
-    init {
-        state("launch") {
+val mainScenario = Scenario {
+    state("launch") {
 
-            state("yes") {
-                ...
-            }
-
-            state("no") {
-                ...
-            }
-        }
-
-        state("fallback", noContext = true) {
+        state("yes") {
             ...
         }
+
+        state("no") {
+            ...
+        }
+    }
+
+    state("fallback", noContext = true) {
+        ...
     }
 }
 ```
@@ -47,11 +45,9 @@ You have to provide the name for every state of the scenario.
 There is also slashes available to use - thus you can define actual hierarchy of states.
 
 ```kotlin
-object GamersColorsScenario: Scenario() {
-    init {
-        state("/setup/colors") {
-            ...
-        }
+val GameColorsScenario = Scenario {
+    state("/setup/colors") {
+        ...
     }
 }
 ```
@@ -67,15 +63,15 @@ Here is a set of additional parameters that control scenario behaviour.
 If set to **true**, this flag instructs JAICF not to switch the dialogue's context once this state was activated. As a rule this flag is used with catchAll() activator to create a fallback state that reacts on every unhandled request.
 
 ```kotlin
-        state("fallback", noContext = true) {
-            activators {
-                catchAll()
-            }
+state("fallback", noContext = true) {
+    activators {
+        catchAll()
+    }
 
-            action {
-                reactions.say("Sorry, I didn't get it... Please try again or say cancel to stop me.")
-            }
-        }
+    action {
+        reactions.say("Sorry, I didn't get it... Please try again or say cancel to stop me.")
+    }
+}
 ```
 
 ## modal
@@ -83,13 +79,13 @@ If set to **true**, this flag instructs JAICF not to switch the dialogue's conte
 If set to **true**, this flag instructs JAICF to ignore all other state activators for next request once this state was activated. Usually this flag is used for states that handle an arbitrary text requests.
 
 ```kotlin
-        state("fallback", modal = true) {
-            activators {
-                catchAll()
-            }
+state("fallback", modal = true) {
+    activators {
+        catchAll()
+    }
 
-            action {
-                reactions.say("You said ${request.input}.")
-            }
-        }
+    action {
+        reactions.say("You said ${request.input}.")
+    }
+}
 ```
