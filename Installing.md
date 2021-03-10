@@ -23,7 +23,7 @@ _Please refer to the related JAICF component documentation to learn how to appen
 
 ```groovy
 plugins {
-    id 'org.jetbrains.kotlin.jvm' version '1.3.71'
+    id 'org.jetbrains.kotlin.jvm' version '1.4.10'
 }
 repositories {
     mavenCentral()
@@ -39,7 +39,7 @@ dependencies {
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "1.3.70"
+    kotlin("jvm") version "1.4.10"
 }
 
 repositories {
@@ -68,7 +68,7 @@ dependencies {
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <kotlin.version>1.3.70</kotlin.version>
+        <kotlin.version>1.4.10</kotlin.version>
     </properties>
 
     <repositories>
