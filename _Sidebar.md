@@ -28,6 +28,7 @@
 * [context](context)
 * [request](request)
 * [activator](activator)
+* [append](append)
 #### [Environments](Environments)
 * [Ktor](Ktor)
 * [Spring Boot](Spring-Boot)
