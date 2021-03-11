@@ -1,7 +1,6 @@
-Often, it's useful to decompose a scenario on several small sub-scenarios or predefine some common sub-scenarios and then use it across multiple scenarios or multiple places in a single scenario. 
+It's often useful to decompose a scenario on several small sub-scenarios or predefine some common scenario logic to share across different scenarios. 
 
-This can be done by using the `append` function and its overloads. The `append` function allows you to append another scenario to some state in the current scenario and provides many configuration parameters for configuring additional context if needed and hooks merge strategy.
-
+This can be done by using the `append` function and its overloads. The `append` function allows you to append a scenario to any part of other scenario. It also provides configuration parameters to define which strategy should we use to **merge context** or to **merge hooks**.
 
 ## Merge context
 
