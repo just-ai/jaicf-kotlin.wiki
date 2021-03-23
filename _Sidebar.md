@@ -39,6 +39,5 @@
 * [MongoDB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mongo)
 * [MapDB](https://github.com/just-ai/jaicf-kotlin/tree/master/managers/mapdb)
 #### [Logging](Conversation-Logging)
-#### [JAICP Features](jaicp-features)
 #### [Testing](Testing)
 #### [Hooks](Hooks)
