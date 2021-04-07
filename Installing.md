@@ -23,11 +23,10 @@ _Please refer to the related JAICF component documentation to learn how to appen
 
 ```groovy
 plugins {
-    id 'org.jetbrains.kotlin.jvm' version '1.4.10'
+    id 'org.jetbrains.kotlin.jvm' version '1.4.21'
 }
 repositories {
     mavenCentral()
-    jcenter()
 }
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib"
@@ -44,7 +43,6 @@ plugins {
 
 repositories {
     mavenCentral()
-    jcenter()
 }
 
 dependencies {
@@ -70,13 +68,6 @@ dependencies {
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <kotlin.version>1.4.10</kotlin.version>
     </properties>
-
-    <repositories>
-        <repository>
-            <id>jcenter</id>
-            <url>https://jcenter.bintray.com</url>
-        </repository>
-    </repositories>
 
     <dependencies>
         <dependency>
