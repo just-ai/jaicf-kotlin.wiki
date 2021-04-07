@@ -26,7 +26,7 @@ object MainScenario {
 }
 ```
 
-* Option 2. If you prefer using scenarios as objects or classes, you can inherit from Scenario interface and override `scenario` property using `createModel` function.
+* Option 2. If you prefer using scenarios as objects or classes, you can inherit from Scenario interface and override `model` property using `createModel` function.
 ```kotlin
 object MainScenario : Scenario {
   override val model = createModel {
