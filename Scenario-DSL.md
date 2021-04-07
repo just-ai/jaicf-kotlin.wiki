@@ -29,7 +29,7 @@ object MainScenario {
 * Option 2. If you prefer using scenarios as objects or classes, you can inherit from Scenario interface and override `scenario` property using Scenario as [delegate](https://kotlinlang.org/docs/delegated-properties.html)
 ```kotlin
 object MainScenario : Scenario {
-  override val scenario by Scenario {
+  override val model = createModel {
     // your scenario code
   }
 }
