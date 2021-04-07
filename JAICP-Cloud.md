@@ -26,9 +26,9 @@ dependencies {
 
     implementation("ch.qos.logback:logback-classic:$logback")
 
-    implementation("com.justai.jaicf:core:$jaicf")
-    implementation("com.justai.jaicf:jaicp:$jaicf")
-    implementation("com.justai.jaicf:caila:$jaicf")
+    implementation("com.just-ai.jaicf:core:$jaicf")
+    implementation("com.just-ai.jaicf:jaicp:$jaicf")
+    implementation("com.just-ai.jaicf:caila:$jaicf")
 }
 ```
 

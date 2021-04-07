@@ -36,7 +36,7 @@ repositories {
 }
 dependencies {
     implementation(kotlin("stdlib-jdk8"))
-    implementation("com.justai.jaicf:core:$jaicf")
+    implementation("com.just-ai.jaicf:core:$jaicf")
     implementation("io.ktor:ktor-server-netty:$ktor")
     ...
 }

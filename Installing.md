@@ -11,11 +11,11 @@ The version of component's library is the same as for `core` component that shou
 
 For example, to make your project ready for [Amazon Alexa](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/alexa) you have to provide its library in dependencies section of your _build.gradle_:
 
-`implementation("com.justai.jaicf:alexa:$jaicfVersion")`
+`implementation("com.just-ai.jaicf:alexa:$jaicfVersion")`
 
 If you'd like to use [CAILA NLU](https://github.com/just-ai/jaicf-kotlin/tree/master/activators/caila) to recognise users' requests and build your scenario using [intents](activators#intent), you have to provide:
 
-`implementation("com.justai.jaicf:caila:$jaicfVersion")`
+`implementation("com.just-ai.jaicf:caila:$jaicfVersion")`
 
 _Please refer to the related JAICF component documentation to learn how to append it to your configuration._
 
@@ -31,7 +31,7 @@ repositories {
 }
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib"
-    implementation "com.justai.jaicf:core:$jaicfVersion"
+    implementation "com.just-ai.jaicf:core:$jaicfVersion"
 }
 ```
 
@@ -49,7 +49,7 @@ repositories {
 
 dependencies {
     implementation(kotlin("stdlib-jdk8"))
-    implementation("com.justai.jaicf:core:$jaicfVersion")
+    implementation("com.just-ai.jaicf:core:$jaicfVersion")
 }
 ```
 
@@ -85,7 +85,7 @@ dependencies {
             <version>${kotlin.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.justai.jaicf</groupId>
+            <groupId>com.just-ai.jaicf</groupId>
             <artifactId>core</artifactId>
             <version>${jaicfVersion}</version>
         </dependency>
