@@ -19,6 +19,7 @@
 * [Slack](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/slack)
 * [Telegram](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/telegram)
 * [Алиса](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/yandex-alice)
+* [Viber](https://github.com/just-ai/jaicf-kotlin/tree/master/channels/viber)
 #### [Scenario DSL](Scenario-DSL)
 * [state](state)
 * [fallback](fallback)
