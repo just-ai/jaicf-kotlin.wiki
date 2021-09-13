@@ -30,7 +30,7 @@
 * [request](request)
 * [activator](activator)
 * [append](append)
-**** [Features](Features)
+#### [Features](Features)
 * [Bot Routing](Bot-Routing)
 * [Conversation Logging](Conversation-Logging)
 #### [Environments](Environments)
