@@ -4,7 +4,7 @@
 
 Here you can find all you need to start using JAICF to create conversational voice assistants and chat bots in Kotlin.
 
-# The documentation is moved on [help.jaicf.com](https://help.jaicf.com)
+# The documentation is moved to [help.jaicf.com](https://help.jaicf.com)
 
 ## Where to start
 
